@@ -1,4 +1,3 @@
- 
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,186 +6,69 @@
 <title>Edoxs School ERP</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f3f5ff;color:#1e293b;min-height:100vh}
-.hidden{display:none!important}
-button{cursor:pointer}
+body{background:#f3f5ff;color:#1e293b;min-height:100vh}button{cursor:pointer}.hidden{display:none!important}
 .auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
-.authbox{background:white;width:100%;max-width:440px;padding:28px 24px;border-radius:22px;box-shadow:0 12px 40px #1e295a18}
-.logo{width:62px;height:62px;background:linear-gradient(135deg,#4f46e5,#7c3aed);border-radius:18px;color:white;display:grid;place-items:center;font-size:28px;font-weight:bold;margin:0 auto 14px}
-h1{text-align:center;color:#312e81;font-size:25px}
-.subtitle{text-align:center;color:#64748b;margin:9px 0 23px;font-size:13px}
-.tabs{display:flex;background:#f1f5f9;padding:5px;border-radius:10px;margin-bottom:20px}
-.tabs button{flex:1;padding:12px;border:0;background:transparent;border-radius:8px;font-weight:bold;color:#64748b}
-.tabs button.active{background:white;color:#4f46e5}
-label{display:block;font-size:13px;font-weight:bold;margin:13px 0 7px}
-input{width:100%;padding:13px;border:1px solid #dbe2ef;border-radius:9px;font-size:14px}
-.password-wrap{position:relative;width:100%}
-.password-wrap input{padding-right:72px}
-.password-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:#eef2ff;color:#4f46e5;padding:8px 10px;border-radius:7px;font-weight:bold;font-size:12px}
-.mainbtn{width:100%;padding:14px;background:linear-gradient(100deg,#4f46e5,#7c3aed);border:0;border-radius:10px;color:white;font-weight:bold;margin-top:20px}
-.link{text-align:right;margin-top:12px}
-a{color:#4f46e5;text-decoration:none;font-size:13px}
-.message{display:none;background:#eef2ff;color:#3730a3;padding:12px;border-radius:9px;font-size:13px;margin-bottom:12px;overflow-wrap:anywhere}
-footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:22px}
-
-/* Dashboard */
-.app{min-height:100vh}
-.topbar{height:68px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 18px;box-shadow:0 2px 10px #00000008;position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:10px;color:#312e81;font-size:18px;font-weight:bold}
-.brandlogo{height:39px;width:39px;border-radius:12px;background:linear-gradient(135deg,#4f46e5,#7c3aed);display:grid;place-items:center;color:white}
-.top-actions{display:flex;align-items:center;gap:10px}
-.iconbtn{border:0;background:#f1f5f9;border-radius:10px;padding:10px;color:#4338ca}
-.layout{display:flex;min-height:calc(100vh - 68px)}
-.sidebar{width:235px;background:white;padding:20px 13px;flex-shrink:0;border-right:1px solid #e9eaf4}
-.side-title{font-size:11px;color:#94a3b8;font-weight:bold;margin:10px 10px 13px}
-.navbtn{width:100%;display:flex;align-items:center;gap:12px;border:0;background:transparent;padding:13px 12px;border-radius:10px;color:#475569;text-align:left;font-size:13px;font-weight:600;margin:4px 0}
-.navbtn svg{width:19px;height:19px;flex-shrink:0}
-.navbtn.active,.navbtn:hover{background:#eef2ff;color:#4f46e5}
-.content{flex:1;padding:25px;min-width:0}
-.welcome{background:linear-gradient(115deg,#4f46e5,#7c3aed);color:white;padding:25px;border-radius:17px;margin-bottom:23px}
-.welcome h2{font-size:22px;margin-bottom:8px}
-.welcome p{font-size:13px;opacity:.9}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:20px 0 15px}
-.section-head h2{font-size:19px;color:#1e293b}
-.section-head p{font-size:12px;color:#94a3b8;margin-top:5px}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.module{background:white;border:1px solid #edf0f8;border-radius:15px;padding:17px 13px;min-width:0;min-height:135px;text-align:left;box-shadow:0 5px 18px #33415508;transition:.2s;color:#1e293b}
-.module:active{transform:scale(.98)}
-.module-icon{height:43px;width:43px;border-radius:12px;background:#eef2ff;color:#4f46e5;display:grid;place-items:center;margin-bottom:12px}
-.module-icon svg{width:23px;height:23px}
-.module strong{font-size:13px;display:block;line-height:1.35;overflow-wrap:anywhere}
-.module small{display:block;color:#94a3b8;font-size:10px;margin-top:6px;line-height:1.4}
-.pagebox{background:white;padding:22px;border-radius:16px;min-height:250px}
-.backbtn{border:0;background:#eef2ff;color:#4f46e5;border-radius:9px;padding:10px 13px;margin-bottom:20px;font-weight:bold}
-.module-empty{margin-top:30px;text-align:center;color:#94a3b8}
-.module-empty svg{width:40px;height:40px;color:#818cf8;margin-bottom:12px}
-.logout{color:#dc2626}
-.profile{background:#f1f5ff;border-radius:12px;padding:15px;margin-top:20px;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
-.mobile-menu{display:none}
-
-@media(max-width:650px){
-.sidebar{display:none;position:fixed;top:68px;bottom:0;left:0;z-index:10;width:250px;box-shadow:10px 0 30px #0002;overflow-y:auto}
-.sidebar.open{display:block}
-.content{padding:16px}
-.welcome{padding:21px}
-.welcome h2{font-size:20px}
-.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.module{padding:13px 9px;min-height:120px;border-radius:12px}
-.module-icon{height:36px;width:36px;margin-bottom:10px}
-.module-icon svg{width:20px;height:20px}
-.module strong{font-size:11px}
-.module small{font-size:9px}
-.mobile-menu{display:block}
-.brand{font-size:15px}
-}
-@media(max-width:360px){
-.cards{gap:6px}
-.module{padding:10px 7px}
-.module strong{font-size:10px}
-.module small{font-size:8px}
-}
+.authbox{background:#fff;width:100%;max-width:440px;padding:28px 24px;border-radius:22px;box-shadow:0 12px 40px #1e295a18}
+.logo{width:62px;height:62px;background:linear-gradient(135deg,#4f46e5,#7c3aed);border-radius:18px;color:#fff;display:grid;place-items:center;font-size:28px;font-weight:bold;margin:0 auto 14px}
+h1{text-align:center;color:#312e81;font-size:25px}.subtitle{text-align:center;color:#64748b;margin:9px 0 23px;font-size:13px}
+.tabs{display:flex;background:#f1f5f9;padding:5px;border-radius:10px;margin-bottom:20px}.tabs button{flex:1;padding:12px;border:0;background:transparent;border-radius:8px;font-weight:bold;color:#64748b}.tabs button.active{background:#fff;color:#4f46e5}
+label{display:block;font-size:13px;font-weight:bold;margin:13px 0 7px}input,select,textarea{width:100%;padding:12px;border:1px solid #dbe2ef;border-radius:9px;font-size:14px;background:#fff;color:#1e293b}textarea{min-height:75px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#6366f1;box-shadow:0 0 0 3px #6366f11a}
+.password-wrap{position:relative}.password-wrap input{padding-right:48px}.password-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#64748b;padding:8px;display:flex;align-items:center;justify-content:center}.password-toggle svg{width:21px;height:21px}
+.mainbtn{width:100%;padding:14px;background:linear-gradient(100deg,#4f46e5,#7c3aed);border:0;border-radius:10px;color:#fff;font-weight:bold;margin-top:20px}.mainbtn:disabled{opacity:.6}
+.link{text-align:right;margin-top:12px}a{color:#4f46e5;text-decoration:none;font-size:13px}.message{display:none;background:#eef2ff;color:#3730a3;padding:12px;border-radius:9px;font-size:13px;margin-bottom:12px;overflow-wrap:anywhere}footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:22px}
+.app{min-height:100vh}.topbar{height:68px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;box-shadow:0 2px 10px #00000008;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;color:#312e81;font-size:18px;font-weight:bold}.brandlogo{height:39px;width:39px;border-radius:12px;background:linear-gradient(135deg,#4f46e5,#7c3aed);display:grid;place-items:center;color:#fff}.top-actions{display:flex;gap:10px}.iconbtn{border:0;background:#f1f5f9;border-radius:10px;padding:10px;color:#4338ca}
+.layout{display:flex;min-height:calc(100vh - 68px)}.sidebar{width:235px;background:#fff;padding:20px 13px;flex-shrink:0;border-right:1px solid #e9eaf4}.side-title{font-size:11px;color:#94a3b8;font-weight:bold;margin:10px 10px 13px}
+.navbtn{width:100%;display:flex;align-items:center;gap:12px;border:0;background:transparent;padding:13px 12px;border-radius:10px;color:#475569;text-align:left;font-size:13px;font-weight:600;margin:4px 0}.navbtn svg{width:19px;height:19px;flex-shrink:0}.navbtn.active,.navbtn:hover{background:#eef2ff;color:#4f46e5}
+.content{flex:1;padding:25px;min-width:0}.welcome{background:linear-gradient(115deg,#4f46e5,#7c3aed);color:#fff;padding:25px;border-radius:17px;margin-bottom:23px}.welcome h2{font-size:22px;margin-bottom:8px}.welcome p{font-size:13px;opacity:.9}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:20px 0 15px}.section-head h2{font-size:19px}.section-head p{font-size:12px;color:#94a3b8;margin-top:5px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.module{background:#fff;border:1px solid #edf0f8;border-radius:15px;padding:17px 13px;min-width:0;min-height:135px;text-align:left;box-shadow:0 5px 18px #33415508;color:#1e293b}
+.module-icon{height:43px;width:43px;border-radius:12px;background:#eef2ff;color:#4f46e5;display:grid;place-items:center;margin-bottom:12px}.module-icon svg{width:23px;height:23px}.module strong{font-size:13px;display:block;line-height:1.35}.module small{display:block;color:#94a3b8;font-size:10px;margin-top:6px}
+.pagebox{background:#fff;padding:22px;border-radius:16px;min-height:250px}.backbtn,.secondary{border:0;background:#eef2ff;color:#4f46e5;border-radius:9px;padding:10px 13px;margin-bottom:15px;font-weight:bold}.profile{background:#f1f5ff;border-radius:12px;padding:15px;margin-top:20px;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.mobile-menu{display:none}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.field-full{grid-column:1/-1}
+.actionbtn{border:0;border-radius:8px;padding:9px 12px;background:#4f46e5;color:#fff;font-weight:bold;font-size:12px}.actionbtn.danger{background:#fee2e2;color:#b91c1c}.actionbtn.light{background:#eef2ff;color:#4338ca}
+.student-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}.student-toolbar input{flex:1;min-width:160px}.table-wrap{overflow-x:auto;background:#fff;border:1px solid #edf0f8;border-radius:12px}
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}th,td{padding:12px;text-align:left;border-bottom:1px solid #edf0f8}th{background:#f8faff;color:#475569}td .actionbtn{margin:2px}
+.notice{padding:13px;border-radius:10px;background:#fff7ed;color:#9a3412;font-size:13px;margin:12px 0}.success-note{padding:13px;border-radius:10px;background:#ecfdf5;color:#047857;font-size:13px;margin:12px 0}
+.modal{position:fixed;inset:0;background:#0f172a88;display:flex;align-items:center;justify-content:center;padding:16px;z-index:30;overflow:auto}.modalbox{background:#fff;width:100%;max-width:650px;border-radius:16px;padding:22px;max-height:92vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.closebtn{border:0;background:#f1f5f9;border-radius:8px;padding:8px 11px}
+@media(max-width:650px){.sidebar{display:none;position:fixed;top:68px;bottom:0;left:0;z-index:10;width:250px;box-shadow:10px 0 30px #0002;overflow-y:auto}.sidebar.open{display:block}.content{padding:16px}.welcome{padding:21px}.welcome h2{font-size:20px}.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.module{padding:13px 9px;min-height:120px;border-radius:12px}.module-icon{height:36px;width:36px;margin-bottom:10px}.module-icon svg{width:20px;height:20px}.module strong{font-size:11px}.module small{font-size:9px}.mobile-menu{display:block}.brand{font-size:15px}.form-grid{grid-template-columns:1fr}.field-full{grid-column:auto}}
+@media(max-width:360px){.cards{gap:6px}.module{padding:10px 7px}.module strong{font-size:10px}.module small{font-size:8px}}
 </style>
 </head>
 <body>
-
-<div class="auth" id="authArea">
-<div class="authbox">
-<div class="logo">E</div>
-<h1>Edoxs School ERP</h1>
-<p class="subtitle">Smart School Management System</p>
-
-<div class="tabs" id="tabs">
-<button class="active" id="loginTab" onclick="showLogin()">Login</button>
-<button id="signupTab" onclick="showSignup()">Create Account</button>
-</div>
-
+<div class="auth" id="authArea"><div class="authbox">
+<div class="logo">E</div><h1>Edoxs School ERP</h1><p class="subtitle">Smart School Management System</p>
+<div class="tabs" id="tabs"><button class="active" id="loginTab" onclick="showLogin()">Login</button><button id="signupTab" onclick="showSignup()">Create Account</button></div>
 <div id="message" class="message"></div>
-
 <form id="loginForm">
-<label>Email Address</label>
-<input id="loginEmail" type="email" required placeholder="Enter school email">
-
-<label>Password</label>
-<div class="password-wrap">
-<input id="loginPassword" type="password" required placeholder="Enter password">
-<button type="button" class="password-toggle" onclick="togglePassword('loginPassword',this)">Show</button>
-</div>
-
-<div class="link"><a href="#" onclick="showForgot();return false">Forgot Password?</a></div>
-<button class="mainbtn" id="loginButton">Login to Dashboard</button>
+<label>Email Address</label><input id="loginEmail" type="email" required placeholder="Enter school email">
+<label>Password</label><div class="password-wrap"><input id="loginPassword" type="password" required placeholder="Enter password"><button type="button" class="password-toggle" onclick="togglePassword('loginPassword',this)" aria-label="Show password"><i data-lucide="eye"></i></button></div>
+<div class="link"><a href="#" onclick="showForgot();return false">Forgot Password?</a></div><button class="mainbtn" id="loginButton">Login to Dashboard</button>
 </form>
-
 <form id="signupForm" class="hidden">
-<label>School Name</label>
-<input id="schoolName" required maxlength="150" placeholder="Enter school name">
-
-<label>Owner / Admin Name</label>
-<input id="ownerName" required placeholder="Enter your name">
-
-<label>Email Address</label>
-<input id="signupEmail" type="email" required placeholder="Enter email">
-
-<label>Create Password</label>
-<div class="password-wrap">
-<input id="signupPassword" type="password" minlength="8" required placeholder="Minimum 8 characters">
-<button type="button" class="password-toggle" onclick="togglePassword('signupPassword',this)">Show</button>
-</div>
-
-<label>Confirm Password</label>
-<div class="password-wrap">
-<input id="confirmPassword" type="password" minlength="8" required placeholder="Confirm password">
-<button type="button" class="password-toggle" onclick="togglePassword('confirmPassword',this)">Show</button>
-</div>
-
+<label>School Name</label><input id="schoolName" required maxlength="150" placeholder="Enter school name">
+<label>Owner / Admin Name</label><input id="ownerName" required placeholder="Enter your name">
+<label>Email Address</label><input id="signupEmail" type="email" required placeholder="Enter email">
+<label>Create Password</label><div class="password-wrap"><input id="signupPassword" type="password" minlength="8" required placeholder="Minimum 8 characters"><button type="button" class="password-toggle" onclick="togglePassword('signupPassword',this)" aria-label="Show password"><i data-lucide="eye"></i></button></div>
+<label>Confirm Password</label><div class="password-wrap"><input id="confirmPassword" type="password" minlength="8" required placeholder="Confirm password"><button type="button" class="password-toggle" onclick="togglePassword('confirmPassword',this)" aria-label="Show password"><i data-lucide="eye"></i></button></div>
 <button class="mainbtn" id="signupButton">Create School Account</button>
 </form>
-
-<form id="forgotForm" class="hidden">
-<label>Registered Email</label>
-<input id="forgotEmail" type="email" required placeholder="Enter registered email">
-<button class="mainbtn" id="forgotButton">Send Reset Link</button>
-<div class="link"><a href="#" onclick="showLogin();return false">Back to Login</a></div>
-</form>
-
+<form id="forgotForm" class="hidden"><label>Registered Email</label><input id="forgotEmail" type="email" required placeholder="Enter registered email"><button class="mainbtn" id="forgotButton">Send Reset Link</button><div class="link"><a href="#" onclick="showLogin();return false">Back to Login</a></div></form>
 <form id="resetForm" class="hidden">
-<label>New Password</label>
-<div class="password-wrap">
-<input id="newPassword" type="password" minlength="8" required>
-<button type="button" class="password-toggle" onclick="togglePassword('newPassword',this)">Show</button>
-</div>
-
-<label>Confirm New Password</label>
-<div class="password-wrap">
-<input id="confirmNewPassword" type="password" minlength="8" required>
-<button type="button" class="password-toggle" onclick="togglePassword('confirmNewPassword',this)">Show</button>
-</div>
-
-<button class="mainbtn">Update Password</button>
-</form>
-
+<label>New Password</label><div class="password-wrap"><input id="newPassword" type="password" minlength="8" required><button type="button" class="password-toggle" onclick="togglePassword('newPassword',this)" aria-label="Show password"><i data-lucide="eye"></i></button></div>
+<label>Confirm New Password</label><div class="password-wrap"><input id="confirmNewPassword" type="password" minlength="8" required><button type="button" class="password-toggle" onclick="togglePassword('confirmNewPassword',this)" aria-label="Show password"><i data-lucide="eye"></i></button></div>
+<button class="mainbtn">Update Password</button></form>
 <footer>© 2026 Edoxs School ERP. All rights reserved.</footer>
-</div>
-</div>
+</div></div>
 
 <div class="app hidden" id="dashboard">
-<header class="topbar">
-<div class="brand">
-<button class="iconbtn mobile-menu" onclick="toggleMenu()"><i data-lucide="menu"></i></button>
-<div class="brandlogo">E</div>
-Edoxs School ERP
-</div>
-<div class="top-actions">
-<button class="iconbtn" onclick="openModule('School Settings')"><i data-lucide="settings"></i></button>
-<button class="iconbtn logout" onclick="logout()"><i data-lucide="log-out"></i></button>
-</div>
-</header>
-
+<header class="topbar"><div class="brand"><button class="iconbtn mobile-menu" onclick="toggleMenu()"><i data-lucide="menu"></i></button><div class="brandlogo">E</div>Edoxs School ERP</div>
+<div class="top-actions"><button class="iconbtn" onclick="openModule('School Settings')"><i data-lucide="settings"></i></button><button class="iconbtn" onclick="logout()" style="color:#dc2626"><i data-lucide="log-out"></i></button></div></header>
 <div class="layout">
-<aside class="sidebar" id="sidebar">
-<div class="side-title">MAIN MENU</div>
+<aside class="sidebar" id="sidebar"><div class="side-title">MAIN MENU</div>
 <button class="navbtn active" onclick="goHome()"><i data-lucide="layout-dashboard"></i> Dashboard</button>
 <button class="navbtn" onclick="openModule('Students Management',this)"><i data-lucide="users"></i> Students Management</button>
 <button class="navbtn" onclick="openModule('Staff Management',this)"><i data-lucide="users-round"></i> Staff Management</button>
@@ -197,19 +79,12 @@ Edoxs School ERP
 <button class="navbtn" onclick="openModule('Reports',this)"><i data-lucide="bar-chart-3"></i> Reports</button>
 <button class="navbtn" onclick="openModule('Toppers',this)"><i data-lucide="trophy"></i> Toppers</button>
 <button class="navbtn" onclick="openModule('School Settings',this)"><i data-lucide="settings"></i> School Settings</button>
-<div class="side-title" style="margin-top:25px">ACCOUNT</div>
-<button class="navbtn logout" onclick="logout()"><i data-lucide="log-out"></i> Logout</button>
+<div class="side-title" style="margin-top:25px">ACCOUNT</div><button class="navbtn" onclick="logout()" style="color:#dc2626"><i data-lucide="log-out"></i> Logout</button>
 </aside>
-
 <main class="content">
 <div id="homePage">
-<div class="welcome">
-<h2 id="welcomeTitle">Welcome to Edoxs School ERP!</h2>
-<p id="welcomeSchool">Your school management dashboard</p>
-</div>
-<div class="section-head">
-<div><h2>School Management</h2><p>Choose a section to get started</p></div>
-</div>
+<div class="welcome"><h2 id="welcomeTitle">Welcome to Edoxs School ERP!</h2><p id="welcomeSchool">Your school management dashboard</p></div>
+<div class="section-head"><div><h2>School Management</h2><p>Choose a section to get started</p></div></div>
 <div class="cards">
 <button class="module" onclick="openModule('Students Management')"><div class="module-icon"><i data-lucide="users"></i></div><strong>Students Management</strong><small>Manage student records</small></button>
 <button class="module" onclick="openModule('Staff Management')"><div class="module-icon"><i data-lucide="users-round"></i></div><strong>Staff Management</strong><small>Manage school staff records</small></button>
@@ -221,96 +96,55 @@ Edoxs School ERP
 <button class="module" onclick="openModule('Toppers')"><div class="module-icon"><i data-lucide="trophy"></i></div><strong>Toppers</strong><small>Manage school toppers</small></button>
 <button class="module" onclick="openModule('School Settings')"><div class="module-icon"><i data-lucide="settings"></i></div><strong>School Settings</strong><small>Manage school information</small></button>
 </div>
-<div class="profile">
-<strong>School:</strong> <span id="dashSchool"></span><br>
-<strong>Admin:</strong> <span id="dashOwner"></span><br>
-<strong>Email:</strong> <span id="dashEmail"></span>
+<div class="profile"><strong>School:</strong> <span id="dashSchool"></span><br><strong>Admin:</strong> <span id="dashOwner"></span><br><strong>Email:</strong> <span id="dashEmail"></span></div>
 </div>
-</div>
+<div id="modulePage" class="hidden"><button class="backbtn" onclick="goHome()">← Back to Dashboard</button><div class="pagebox"><h2 id="moduleTitle"></h2><div id="moduleContent"></div></div></div>
+</main></div></div>
 
-<div id="modulePage" class="hidden">
-<button class="backbtn" onclick="goHome()">← Back to Dashboard</button>
-<div class="pagebox">
-<h2 id="moduleTitle"></h2>
-<div class="module-empty">
-<i data-lucide="construction"></i>
-<h3>Module Setup</h3>
-<p>This section is ready for its feature setup.</p>
-<p style="margin-top:8px;font-size:12px">We will connect its database and working features step by step.</p>
+<div class="modal hidden" id="studentModal"><div class="modalbox">
+<div class="modalhead"><h2 id="studentModalTitle">Add Student</h2><button class="closebtn" onclick="closeStudentModal()">✕</button></div>
+<div id="studentModalMessage" class="message"></div>
+<form id="studentForm">
+<input type="hidden" id="editStudentId">
+<div class="form-grid">
+<div><label>Student Name *</label><input id="stName" required maxlength="150"></div>
+<div><label>Father Name</label><input id="stFather" maxlength="150"></div>
+<div><label>Mother Name</label><input id="stMother" maxlength="150"></div>
+<div><label>Date of Birth</label><input id="stDob" type="date"></div>
+<div><label>Gender</label><select id="stGender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+<div><label>Class *</label><input id="stClass" required placeholder="e.g. 10"></div>
+<div><label>Section</label><input id="stSection" placeholder="e.g. A"></div>
+<div><label>Admission Number</label><input id="stAdmission" maxlength="80"></div>
+<div><label>Phone</label><input id="stPhone" type="tel" maxlength="20"></div>
+<div><label>Admission Date</label><input id="stAdmissionDate" type="date"></div>
+<div class="field-full"><label>Address</label><textarea id="stAddress"></textarea></div>
 </div>
-</div>
-</div>
-</main>
-</div>
-</div>
+<button class="mainbtn" id="saveStudentBtn">Save Student</button>
+</form>
+</div></div>
 
 <script>
 const SUPABASE_URL="https://pzbdaochpcokbxrgysqx.supabase.co";
 const SUPABASE_KEY="sb_publishable_r38t22l_bzkmk4cLlrmlJg_yS2ofjAK";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
+let currentUser=null,currentSchoolId=null,currentSchoolName="",currentSchoolCode=null,studentsCache=[];
 
-function togglePassword(id,btn){
- const input=$(id);
- if(!input)return;
- if(input.type==="password"){
-  input.type="text";
-  btn.textContent="Hide";
- }else{
-  input.type="password";
-  btn.textContent="Show";
- }
-}
-
-function say(t){
- $("message").textContent=t;
- $("message").style.display="block";
-}
-function clearMsg(){
- $("message").textContent="";
- $("message").style.display="none";
-}
-function hideForms(){
- ["loginForm","signupForm","forgotForm","resetForm"].forEach(id=>$(id).classList.add("hidden"));
-}
-function showLogin(){
- clearMsg();hideForms();
- $("loginForm").classList.remove("hidden");
- $("tabs").classList.remove("hidden");
- $("loginTab").classList.add("active");
- $("signupTab").classList.remove("active");
-}
-function showSignup(){
- clearMsg();hideForms();
- $("signupForm").classList.remove("hidden");
- $("tabs").classList.remove("hidden");
- $("signupTab").classList.add("active");
- $("loginTab").classList.remove("active");
-}
-function showForgot(){
- clearMsg();hideForms();
- $("forgotForm").classList.remove("hidden");
- $("tabs").classList.add("hidden");
-}
-function showReset(){
- clearMsg();hideForms();
- $("resetForm").classList.remove("hidden");
- $("tabs").classList.add("hidden");
-}
-function busy(id,on,normal){
- $(id).disabled=on;
- $(id).textContent=on?"Please wait...":normal;
-}
+function togglePassword(id,btn){const input=$(id);if(!input)return;const showing=input.type==="password";input.type=showing?"text":"password";btn.innerHTML=showing?'<i data-lucide="eye-off"></i>':'<i data-lucide="eye"></i>';btn.setAttribute("aria-label",showing?"Hide password":"Show password");lucide.createIcons();}
+function say(t){$("message").textContent=t;$("message").style.display="block";}
+function clearMsg(){$("message").textContent="";$("message").style.display="none";}
+function hideForms(){["loginForm","signupForm","forgotForm","resetForm"].forEach(id=>$(id).classList.add("hidden"));}
+function showLogin(){clearMsg();hideForms();$("loginForm").classList.remove("hidden");$("tabs").classList.remove("hidden");$("loginTab").classList.add("active");$("signupTab").classList.remove("active");lucide.createIcons();}
+function showSignup(){clearMsg();hideForms();$("signupForm").classList.remove("hidden");$("tabs").classList.remove("hidden");$("signupTab").classList.add("active");$("loginTab").classList.remove("active");lucide.createIcons();}
+function showForgot(){clearMsg();hideForms();$("forgotForm").classList.remove("hidden");$("tabs").classList.add("hidden");}
+function showReset(){clearMsg();hideForms();$("resetForm").classList.remove("hidden");$("tabs").classList.add("hidden");lucide.createIcons();}
+function busy(id,on,normal){$(id).disabled=on;$(id).textContent=on?"Please wait...":normal;}
 
 async function loadDashboard(user){
  try{
-  const {data:members,error}=await db
-   .from("school_members")
-   .select("school_id,role,schools(school_name)")
-   .eq("user_id",user.id);
-
+  currentUser=user;
+  const {data:members,error}=await db.from("school_members").select("school_id,role,schools(school_name,school_code)").eq("user_id",user.id);
   if(error)throw error;
-
   if(!members||members.length===0){
    const school=user.user_metadata?.school_name;
    if(!school)throw new Error("School details not found. Please contact support.");
@@ -318,137 +152,18 @@ async function loadDashboard(user){
    if(result.error)throw result.error;
    return loadDashboard(user);
   }
-
-  const schoolName=members[0].schools?.school_name||"School";
-  $("dashSchool").textContent=schoolName;
+  currentSchoolId=members[0].school_id;
+  currentSchoolName=members[0].schools?.school_name||"School";
+  currentSchoolCode=members[0].schools?.school_code||null;
+  $("dashSchool").textContent=currentSchoolName;
   $("dashOwner").textContent=user.user_metadata?.full_name||"School Admin";
   $("dashEmail").textContent=user.email||"";
   $("welcomeTitle").textContent="Welcome, "+(user.user_metadata?.full_name||"Admin")+"!";
-  $("welcomeSchool").textContent=schoolName;
-
-  $("authArea").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
+  $("welcomeSchool").textContent=currentSchoolName;
+  $("authArea").classList.add("hidden");$("dashboard").classList.remove("hidden");
   goHome();
-  lucide.createIcons();
-
- }catch(e){
-  $("authArea").classList.remove("hidden");
-  $("dashboard").classList.add("hidden");
-  say(e.message);
- }
+ }catch(e){$("authArea").classList.remove("hidden");$("dashboard").classList.add("hidden");say(e.message);}
 }
 
-$("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();
- clearMsg();
- busy("loginButton",true,"Login to Dashboard");
- try{
-  const {data,error}=await db.auth.signInWithPassword({
-   email:$("loginEmail").value.trim(),
-   password:$("loginPassword").value
-  });
-  if(error)throw error;
-  await loadDashboard(data.user);
- }catch(err){say(err.message)}
- finally{busy("loginButton",false,"Login to Dashboard")}
-});
-
-$("signupForm").addEventListener("submit",async e=>{
- e.preventDefault();
- clearMsg();
- const p=$("signupPassword").value;
- if(p!==$("confirmPassword").value){say("Passwords do not match.");return}
- if(p.length<8){say("Password must have at least 8 characters.");return}
- busy("signupButton",true,"Create School Account");
- try{
-  const {data,error}=await db.auth.signUp({
-   email:$("signupEmail").value.trim(),
-   password:p,
-   options:{
-    data:{
-     school_name:$("schoolName").value.trim(),
-     full_name:$("ownerName").value.trim()
-    },
-    emailRedirectTo:location.origin+location.pathname
-   }
-  });
-  if(error)throw error;
-  if(data.session){
-   await loadDashboard(data.user);
-  }else{
-   showLogin();
-   say("Account created. Please verify your email, then login.");
-  }
- }catch(err){say(err.message)}
- finally{busy("signupButton",false,"Create School Account")}
-});
-
-$("forgotForm").addEventListener("submit",async e=>{
- e.preventDefault();
- clearMsg();
- busy("forgotButton",true,"Send Reset Link");
- try{
-  const {error}=await db.auth.resetPasswordForEmail(
-   $("forgotEmail").value.trim(),
-   {redirectTo:location.origin+location.pathname}
-  );
-  if(error)throw error;
-  say("Password reset link sent. Check your email.");
- }catch(err){say(err.message)}
- finally{busy("forgotButton",false,"Send Reset Link")}
-});
-
-$("resetForm").addEventListener("submit",async e=>{
- e.preventDefault();
- clearMsg();
- const p=$("newPassword").value;
- if(p!==$("confirmNewPassword").value){say("Passwords do not match.");return}
- try{
-  const {error}=await db.auth.updateUser({password:p});
-  if(error)throw error;
-  await db.auth.signOut();
-  showLogin();
-  say("Password updated. Please login with your new password.");
- }catch(err){say(err.message)}
-});
-
-function openModule(name,btn){
- $("homePage").classList.add("hidden");
- $("modulePage").classList.remove("hidden");
- $("moduleTitle").textContent=name;
- document.querySelectorAll(".navbtn").forEach(b=>b.classList.remove("active"));
- if(btn)btn.classList.add("active");
- $("sidebar").classList.remove("open");
- lucide.createIcons();
-}
-function goHome(){
- $("modulePage").classList.add("hidden");
- $("homePage").classList.remove("hidden");
- document.querySelectorAll(".navbtn").forEach(b=>b.classList.remove("active"));
- const home=document.querySelector(".navbtn");
- if(home)home.classList.add("active");
- $("sidebar").classList.remove("open");
- lucide.createIcons();
-}
-function toggleMenu(){
- $("sidebar").classList.toggle("open");
-}
-async function logout(){
- await db.auth.signOut();
- $("dashboard").classList.add("hidden");
- $("authArea").classList.remove("hidden");
- showLogin();
-}
-db.auth.onAuthStateChange((event,session)=>{
- if(event==="PASSWORD_RECOVERY")showReset();
-});
-async function start(){
- const {data,error}=await db.auth.getSession();
- if(error){say(error.message);return}
- if(data.session)await loadDashboard(data.session.user);
-}
-lucide.createIcons();
-start();
-</script>
-</body>
-</html>
+$("loginForm").addEventListener("submit",async e=>{e.preventDefault();clearMsg();busy("loginButton",true,"Login to Dashboard");try{const {data,error}=await db.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});if(error)throw error;await loadDashboard(data.user);}catch(err){say(err.message);}finally{busy("loginButton",false,"Login to Dashboard");}});
+$("signupForm").addEventListener("submit",async e=>{e.preventDefault();clearMsg();const p=$("signupPassword").value;if(p!==$("confirmPassword").value){say("Passwords do not match.");return;}if(p.length<8){say("Password must have at least 8 characters.");return;}busy("signupButton",true,"Create School Account");try{const {data,error}=await db.auth.signUp({email:$("signupEmail").value.trim(),password:p,options:{data:{school_name:$("schoolName").value.trim(),full_name:$("ownerName").value.tr
