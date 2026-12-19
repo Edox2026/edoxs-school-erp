@@ -23,6 +23,10 @@ h1{text-align:center;color:#312e81;font-size:25px}
 .tabs button.active{background:white;color:#4f46e5}
 label{display:block;font-size:13px;font-weight:bold;margin:13px 0 7px}
 input{width:100%;padding:13px;border:1px solid #dbe2ef;border-radius:9px;font-size:14px}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:55px}
+.toggle-password{position:absolute;right:7px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#4f46e5;padding:8px;display:grid;place-items:center}
+.toggle-password svg{width:20px;height:20px}
 .mainbtn{width:100%;padding:14px;background:linear-gradient(100deg,#4f46e5,#7c3aed);border:0;border-radius:10px;color:white;font-weight:bold;margin-top:20px}
 .link{text-align:right;margin-top:12px}
 a{color:#4f46e5;text-decoration:none;font-size:13px}
@@ -49,8 +53,6 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:22px}
 .section-head{display:flex;align-items:center;justify-content:space-between;margin:20px 0 15px}
 .section-head h2{font-size:19px;color:#1e293b}
 .section-head p{font-size:12px;color:#94a3b8;margin-top:5px}
-
-/* Three column dashboard */
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .module{background:white;border:1px solid #edf0f8;border-radius:15px;padding:17px 13px;min-width:0;min-height:135px;text-align:left;box-shadow:0 5px 18px #33415508;transition:.2s;color:#1e293b}
 .module:active{transform:scale(.98)}
@@ -91,7 +93,6 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:22px}
 </head>
 <body>
 
-<!-- AUTHENTICATION -->
 <div class="auth" id="authArea">
 <div class="authbox">
 <div class="logo">E</div>
@@ -108,8 +109,15 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:22px}
 <form id="loginForm">
 <label>Email Address</label>
 <input id="loginEmail" type="email" required placeholder="Enter school email">
+
 <label>Password</label>
+<div class="password-wrap">
 <input id="loginPassword" type="password" required placeholder="Enter password">
+<button type="button" class="toggle-password" aria-label="Show password" onclick="togglePassword('loginPassword',this)">
+<i data-lucide="eye"></i>
+</button>
+</div>
+
 <div class="link"><a href="#" onclick="showForgot();return false">Forgot Password?</a></div>
 <button class="mainbtn" id="loginButton">Login to Dashboard</button>
 </form>
@@ -117,14 +125,29 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:22px}
 <form id="signupForm" class="hidden">
 <label>School Name</label>
 <input id="schoolName" required maxlength="150" placeholder="Enter school name">
+
 <label>Owner / Admin Name</label>
 <input id="ownerName" required placeholder="Enter your name">
+
 <label>Email Address</label>
 <input id="signupEmail" type="email" required placeholder="Enter email">
+
 <label>Create Password</label>
+<div class="password-wrap">
 <input id="signupPassword" type="password" minlength="8" required placeholder="Minimum 8 characters">
+<button type="button" class="toggle-password" aria-label="Show password" onclick="togglePassword('signupPassword',this)">
+<i data-lucide="eye"></i>
+</button>
+</div>
+
 <label>Confirm Password</label>
+<div class="password-wrap">
 <input id="confirmPassword" type="password" minlength="8" required placeholder="Confirm password">
+<button type="button" class="toggle-password" aria-label="Show password" onclick="togglePassword('confirmPassword',this)">
+<i data-lucide="eye"></i>
+</button>
+</div>
+
 <button class="mainbtn" id="signupButton">Create School Account</button>
 </form>
 
@@ -137,9 +160,15 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:22px}
 
 <form id="resetForm" class="hidden">
 <label>New Password</label>
+<div class="password-wrap">
 <input id="newPassword" type="password" minlength="8" required>
+<button type="button" class="toggle-password" aria-label="Show password" onclick="togglePassword('newPassword',this)"><i data-lucide="eye"></i></button>
+</div>
 <label>Confirm New Password</label>
+<div class="password-wrap">
 <input id="confirmNewPassword" type="password" minlength="8" required>
+<button type="button" class="toggle-password" aria-label="Show password" onclick="togglePassword('confirmNewPassword',this)"><i data-lucide="eye"></i></button>
+</div>
 <button class="mainbtn">Update Password</button>
 </form>
 
@@ -147,7 +176,6 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:22px}
 </div>
 </div>
 
-<!-- MAIN DASHBOARD -->
 <div class="app hidden" id="dashboard">
 <header class="topbar">
 <div class="brand">
@@ -164,7 +192,6 @@ Edoxs School ERP
 <div class="layout">
 <aside class="sidebar" id="sidebar">
 <div class="side-title">MAIN MENU</div>
-
 <button class="navbtn active" onclick="goHome()"><i data-lucide="layout-dashboard"></i> Dashboard</button>
 <button class="navbtn" onclick="openModule('Students Management',this)"><i data-lucide="users"></i> Students Management</button>
 <button class="navbtn" onclick="openModule('Staff Management',this)"><i data-lucide="users-round"></i> Staff Management</button>
@@ -175,82 +202,30 @@ Edoxs School ERP
 <button class="navbtn" onclick="openModule('Reports',this)"><i data-lucide="bar-chart-3"></i> Reports</button>
 <button class="navbtn" onclick="openModule('Toppers',this)"><i data-lucide="trophy"></i> Toppers</button>
 <button class="navbtn" onclick="openModule('School Settings',this)"><i data-lucide="settings"></i> School Settings</button>
-
 <div class="side-title" style="margin-top:25px">ACCOUNT</div>
 <button class="navbtn logout" onclick="logout()"><i data-lucide="log-out"></i> Logout</button>
 </aside>
 
 <main class="content">
-
 <div id="homePage">
 <div class="welcome">
 <h2 id="welcomeTitle">Welcome to Edoxs School ERP!</h2>
 <p id="welcomeSchool">Your school management dashboard</p>
 </div>
-
 <div class="section-head">
-<div>
-<h2>School Management</h2>
-<p>Choose a section to get started</p>
-</div>
+<div><h2>School Management</h2><p>Choose a section to get started</p></div>
 </div>
 
 <div class="cards">
-
-<button class="module" onclick="openModule('Students Management')">
-<div class="module-icon"><i data-lucide="users"></i></div>
-<strong>Students Management</strong>
-<small>Manage student records</small>
-</button>
-
-<button class="module" onclick="openModule('Staff Management')">
-<div class="module-icon"><i data-lucide="users-round"></i></div>
-<strong>Staff Management</strong>
-<small>Manage school staff records</small>
-</button>
-
-<button class="module" onclick="openModule('Classes & Sections')">
-<div class="module-icon"><i data-lucide="school"></i></div>
-<strong>Classes & Sections</strong>
-<small>Manage classes and sections</small>
-</button>
-
-<button class="module" onclick="openModule('Fee Management')">
-<div class="module-icon"><i data-lucide="wallet"></i></div>
-<strong>Fee Management</strong>
-<small>Manage school fees</small>
-</button>
-
-<button class="module" onclick="openModule('Attendance')">
-<div class="module-icon"><i data-lucide="calendar-check"></i></div>
-<strong>Attendance</strong>
-<small>Student attendance records</small>
-</button>
-
-<button class="module" onclick="openModule('Exam & Results')">
-<div class="module-icon"><i data-lucide="clipboard-list"></i></div>
-<strong>Exam & Results</strong>
-<small>Exams and student results</small>
-</button>
-
-<button class="module" onclick="openModule('Reports')">
-<div class="module-icon"><i data-lucide="bar-chart-3"></i></div>
-<strong>Reports</strong>
-<small>School reports and summaries</small>
-</button>
-
-<button class="module" onclick="openModule('Toppers')">
-<div class="module-icon"><i data-lucide="trophy"></i></div>
-<strong>Toppers</strong>
-<small>Manage school toppers</small>
-</button>
-
-<button class="module" onclick="openModule('School Settings')">
-<div class="module-icon"><i data-lucide="settings"></i></div>
-<strong>School Settings</strong>
-<small>Manage school information</small>
-</button>
-
+<button class="module" onclick="openModule('Students Management')"><div class="module-icon"><i data-lucide="users"></i></div><strong>Students Management</strong><small>Manage student records</small></button>
+<button class="module" onclick="openModule('Staff Management')"><div class="module-icon"><i data-lucide="users-round"></i></div><strong>Staff Management</strong><small>Manage school staff records</small></button>
+<button class="module" onclick="openModule('Classes & Sections')"><div class="module-icon"><i data-lucide="school"></i></div><strong>Classes & Sections</strong><small>Manage classes and sections</small></button>
+<button class="module" onclick="openModule('Fee Management')"><div class="module-icon"><i data-lucide="wallet"></i></div><strong>Fee Management</strong><small>Manage school fees</small></button>
+<button class="module" onclick="openModule('Attendance')"><div class="module-icon"><i data-lucide="calendar-check"></i></div><strong>Attendance</strong><small>Student attendance records</small></button>
+<button class="module" onclick="openModule('Exam & Results')"><div class="module-icon"><i data-lucide="clipboard-list"></i></div><strong>Exam & Results</strong><small>Exams and student results</small></button>
+<button class="module" onclick="openModule('Reports')"><div class="module-icon"><i data-lucide="bar-chart-3"></i></div><strong>Reports</strong><small>School reports and summaries</small></button>
+<button class="module" onclick="openModule('Toppers')"><div class="module-icon"><i data-lucide="trophy"></i></div><strong>Toppers</strong><small>Manage school toppers</small></button>
+<button class="module" onclick="openModule('School Settings')"><div class="module-icon"><i data-lucide="settings"></i></div><strong>School Settings</strong><small>Manage school information</small></button>
 </div>
 
 <div class="profile">
@@ -272,7 +247,6 @@ Edoxs School ERP
 </div>
 </div>
 </div>
-
 </main>
 </div>
 </div>
@@ -282,6 +256,15 @@ const SUPABASE_URL="https://pzbdaochpcokbxrgysqx.supabase.co";
 const SUPABASE_KEY="sb_publishable_r38t22l_bzkmk4cLlrmlJg_yS2ofjAK";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
+
+function togglePassword(id,button){
+ const field=$(id);
+ const showing=field.type==="password";
+ field.type=showing?"text":"password";
+ button.innerHTML=showing?'<i data-lucide="eye-off"></i>':'<i data-lucide="eye"></i>';
+ button.setAttribute("aria-label",showing?"Hide password":"Show password");
+ lucide.createIcons();
+}
 
 function say(t){
  $("message").textContent=t;
@@ -325,13 +308,8 @@ function busy(id,on,normal){
 
 async function loadDashboard(user){
  try{
-  const {data:members,error}=await db
-   .from("school_members")
-   .select("school_id,role,schools(school_name)")
-   .eq("user_id",user.id);
-
+  const {data:members,error}=await db.from("school_members").select("school_id,role,schools(school_name)").eq("user_id",user.id);
   if(error)throw error;
-
   if(!members||members.length===0){
    const school=user.user_metadata?.school_name;
    if(!school)throw new Error("School details not found. Please contact support.");
@@ -339,19 +317,16 @@ async function loadDashboard(user){
    if(result.error)throw result.error;
    return loadDashboard(user);
   }
-
   const schoolName=members[0].schools?.school_name||"School";
   $("dashSchool").textContent=schoolName;
   $("dashOwner").textContent=user.user_metadata?.full_name||"School Admin";
   $("dashEmail").textContent=user.email||"";
   $("welcomeTitle").textContent="Welcome, "+(user.user_metadata?.full_name||"Admin")+"!";
   $("welcomeSchool").textContent=schoolName;
-
   $("authArea").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
   goHome();
   lucide.createIcons();
-
  }catch(e){
   $("authArea").classList.remove("hidden");
   $("dashboard").classList.add("hidden");
@@ -360,14 +335,9 @@ async function loadDashboard(user){
 }
 
 $("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();
- clearMsg();
- busy("loginButton",true,"Login to Dashboard");
+ e.preventDefault();clearMsg();busy("loginButton",true,"Login to Dashboard");
  try{
-  const {data,error}=await db.auth.signInWithPassword({
-   email:$("loginEmail").value.trim(),
-   password:$("loginPassword").value
-  });
+  const {data,error}=await db.auth.signInWithPassword({email:$("loginEmail").value.trim(),password:$("loginPassword").value});
   if(error)throw error;
   await loadDashboard(data.user);
  }catch(err){say(err.message)}
@@ -375,44 +345,27 @@ $("loginForm").addEventListener("submit",async e=>{
 });
 
 $("signupForm").addEventListener("submit",async e=>{
- e.preventDefault();
- clearMsg();
+ e.preventDefault();clearMsg();
  const p=$("signupPassword").value;
  if(p!==$("confirmPassword").value){say("Passwords do not match.");return}
  if(p.length<8){say("Password must have at least 8 characters.");return}
  busy("signupButton",true,"Create School Account");
  try{
   const {data,error}=await db.auth.signUp({
-   email:$("signupEmail").value.trim(),
-   password:p,
-   options:{
-    data:{
-     school_name:$("schoolName").value.trim(),
-     full_name:$("ownerName").value.trim()
-    },
-    emailRedirectTo:location.origin+location.pathname
-   }
+   email:$("signupEmail").value.trim(),password:p,
+   options:{data:{school_name:$("schoolName").value.trim(),full_name:$("ownerName").value.trim()},emailRedirectTo:location.origin+location.pathname}
   });
   if(error)throw error;
-  if(data.session){
-   await loadDashboard(data.user);
-  }else{
-   showLogin();
-   say("Account created. Please verify your email, then login.");
-  }
+  if(data.session)await loadDashboard(data.user);
+  else{showLogin();say("Account created. Please verify your email, then login.")}
  }catch(err){say(err.message)}
  finally{busy("signupButton",false,"Create School Account")}
 });
 
 $("forgotForm").addEventListener("submit",async e=>{
- e.preventDefault();
- clearMsg();
- busy("forgotButton",true,"Send Reset Link");
+ e.preventDefault();clearMsg();busy("forgotButton",true,"Send Reset Link");
  try{
-  const {error}=await db.auth.resetPasswordForEmail(
-   $("forgotEmail").value.trim(),
-   {redirectTo:location.origin+location.pathname}
-  );
+  const {error}=await db.auth.resetPasswordForEmail($("forgotEmail").value.trim(),{redirectTo:location.origin+location.pathname});
   if(error)throw error;
   say("Password reset link sent. Check your email.");
  }catch(err){say(err.message)}
@@ -420,8 +373,7 @@ $("forgotForm").addEventListener("submit",async e=>{
 });
 
 $("resetForm").addEventListener("submit",async e=>{
- e.preventDefault();
- clearMsg();
+ e.preventDefault();clearMsg();
  const p=$("newPassword").value;
  if(p!==$("confirmNewPassword").value){say("Passwords do not match.");return}
  try{
@@ -442,7 +394,6 @@ function openModule(name,btn){
  $("sidebar").classList.remove("open");
  lucide.createIcons();
 }
-
 function goHome(){
  $("modulePage").classList.add("hidden");
  $("homePage").classList.remove("hidden");
@@ -452,28 +403,21 @@ function goHome(){
  $("sidebar").classList.remove("open");
  lucide.createIcons();
 }
-
-function toggleMenu(){
- $("sidebar").classList.toggle("open");
-}
-
+function toggleMenu(){$("sidebar").classList.toggle("open")}
 async function logout(){
  await db.auth.signOut();
  $("dashboard").classList.add("hidden");
  $("authArea").classList.remove("hidden");
  showLogin();
 }
-
 db.auth.onAuthStateChange((event,session)=>{
  if(event==="PASSWORD_RECOVERY")showReset();
 });
-
 async function start(){
  const {data,error}=await db.auth.getSession();
  if(error){say(error.message);return}
  if(data.session)await loadDashboard(data.session.user);
 }
-
 lucide.createIcons();
 start();
 </script>
