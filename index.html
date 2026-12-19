@@ -1,11 +1,10 @@
-
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Edoxs School ERP</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -14,43 +13,20 @@
 body{background:#f3f5ff;color:#1e293b;min-height:100vh}
 .hidden{display:none!important}
 button{cursor:pointer}
-
 .auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
 .authbox{background:white;width:100%;max-width:440px;padding:28px 24px;border-radius:22px;box-shadow:0 12px 40px #1e295a18}
 .logo{width:62px;height:62px;background:linear-gradient(135deg,#4f46e5,#7c3aed);border-radius:18px;color:white;display:grid;place-items:center;font-size:28px;font-weight:bold;margin:0 auto 14px}
 h1{text-align:center;color:#312e81;font-size:25px}
 .subtitle{text-align:center;color:#64748b;margin:9px 0 23px;font-size:13px}
-
 .tabs{display:flex;background:#f1f5f9;padding:5px;border-radius:10px;margin-bottom:20px}
 .tabs button{flex:1;padding:12px;border:0;background:transparent;border-radius:8px;font-weight:bold;color:#64748b}
 .tabs button.active{background:white;color:#4f46e5}
-
 label{display:block;font-size:13px;font-weight:bold;margin:13px 0 7px}
-input{width:100%;padding:13px;border:1px solid #dbe2ef;border-radius:9px;font-size:14px;outline:none}
-input:focus{border-color:#6366f1;box-shadow:0 0 0 3px #6366f11a}
-
+input{width:100%;padding:13px;border:1px solid #dbe2ef;border-radius:9px;font-size:14px}
 .password-wrap{position:relative;width:100%}
-.password-wrap input{padding-right:48px}
-.password-toggle{
- position:absolute;
- right:6px;
- top:50%;
- transform:translateY(-50%);
- border:0;
- background:transparent;
- color:#64748b;
- padding:8px;
- border-radius:7px;
- display:flex;
- align-items:center;
- justify-content:center;
- cursor:pointer;
-}
-.password-toggle svg{width:21px;height:21px}
-.password-toggle:hover{background:#eef2ff;color:#4f46e5}
-
+.password-wrap input{padding-right:72px}
+.password-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:#eef2ff;color:#4f46e5;padding:8px 10px;border-radius:7px;font-weight:bold;font-size:12px}
 .mainbtn{width:100%;padding:14px;background:linear-gradient(100deg,#4f46e5,#7c3aed);border:0;border-radius:10px;color:white;font-weight:bold;margin-top:20px}
-.mainbtn:disabled{opacity:.6;cursor:not-allowed}
 .link{text-align:right;margin-top:12px}
 a{color:#4f46e5;text-decoration:none;font-size:13px}
 .message{display:none;background:#eef2ff;color:#3730a3;padding:12px;border-radius:9px;font-size:13px;margin-bottom:12px;overflow-wrap:anywhere}
@@ -114,12 +90,10 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:22px}
 }
 </style>
 </head>
-
 <body>
 
 <div class="auth" id="authArea">
 <div class="authbox">
-
 <div class="logo">E</div>
 <h1>Edoxs School ERP</h1>
 <p class="subtitle">Smart School Management System</p>
@@ -138,15 +112,10 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:22px}
 <label>Password</label>
 <div class="password-wrap">
 <input id="loginPassword" type="password" required placeholder="Enter password">
-<button type="button" class="password-toggle" onclick="togglePassword('loginPassword',this)" aria-label="Show password">
-<i data-lucide="eye"></i>
-</button>
+<button type="button" class="password-toggle" onclick="togglePassword('loginPassword',this)">Show</button>
 </div>
 
-<div class="link">
-<a href="#" onclick="showForgot();return false">Forgot Password?</a>
-</div>
-
+<div class="link"><a href="#" onclick="showForgot();return false">Forgot Password?</a></div>
 <button class="mainbtn" id="loginButton">Login to Dashboard</button>
 </form>
 
@@ -163,17 +132,13 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:22px}
 <label>Create Password</label>
 <div class="password-wrap">
 <input id="signupPassword" type="password" minlength="8" required placeholder="Minimum 8 characters">
-<button type="button" class="password-toggle" onclick="togglePassword('signupPassword',this)" aria-label="Show password">
-<i data-lucide="eye"></i>
-</button>
+<button type="button" class="password-toggle" onclick="togglePassword('signupPassword',this)">Show</button>
 </div>
 
 <label>Confirm Password</label>
 <div class="password-wrap">
 <input id="confirmPassword" type="password" minlength="8" required placeholder="Confirm password">
-<button type="button" class="password-toggle" onclick="togglePassword('confirmPassword',this)" aria-label="Show password">
-<i data-lucide="eye"></i>
-</button>
+<button type="button" class="password-toggle" onclick="togglePassword('confirmPassword',this)">Show</button>
 </div>
 
 <button class="mainbtn" id="signupButton">Create School Account</button>
@@ -183,26 +148,20 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:22px}
 <label>Registered Email</label>
 <input id="forgotEmail" type="email" required placeholder="Enter registered email">
 <button class="mainbtn" id="forgotButton">Send Reset Link</button>
-<div class="link">
-<a href="#" onclick="showLogin();return false">Back to Login</a>
-</div>
+<div class="link"><a href="#" onclick="showLogin();return false">Back to Login</a></div>
 </form>
 
 <form id="resetForm" class="hidden">
 <label>New Password</label>
 <div class="password-wrap">
 <input id="newPassword" type="password" minlength="8" required>
-<button type="button" class="password-toggle" onclick="togglePassword('newPassword',this)" aria-label="Show password">
-<i data-lucide="eye"></i>
-</button>
+<button type="button" class="password-toggle" onclick="togglePassword('newPassword',this)">Show</button>
 </div>
 
 <label>Confirm New Password</label>
 <div class="password-wrap">
 <input id="confirmNewPassword" type="password" minlength="8" required>
-<button type="button" class="password-toggle" onclick="togglePassword('confirmNewPassword',this)" aria-label="Show password">
-<i data-lucide="eye"></i>
-</button>
+<button type="button" class="password-toggle" onclick="togglePassword('confirmNewPassword',this)">Show</button>
 </div>
 
 <button class="mainbtn">Update Password</button>
@@ -215,147 +174,53 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:22px}
 <div class="app hidden" id="dashboard">
 <header class="topbar">
 <div class="brand">
-<button class="iconbtn mobile-menu" onclick="toggleMenu()">
-<i data-lucide="menu"></i>
-</button>
+<button class="iconbtn mobile-menu" onclick="toggleMenu()"><i data-lucide="menu"></i></button>
 <div class="brandlogo">E</div>
 Edoxs School ERP
 </div>
-
 <div class="top-actions">
-<button class="iconbtn" onclick="openModule('School Settings')">
-<i data-lucide="settings"></i>
-</button>
-<button class="iconbtn logout" onclick="logout()">
-<i data-lucide="log-out"></i>
-</button>
+<button class="iconbtn" onclick="openModule('School Settings')"><i data-lucide="settings"></i></button>
+<button class="iconbtn logout" onclick="logout()"><i data-lucide="log-out"></i></button>
 </div>
 </header>
 
 <div class="layout">
 <aside class="sidebar" id="sidebar">
 <div class="side-title">MAIN MENU</div>
-
-<button class="navbtn active" onclick="goHome()">
-<i data-lucide="layout-dashboard"></i> Dashboard
-</button>
-
-<button class="navbtn" onclick="openModule('Students Management',this)">
-<i data-lucide="users"></i> Students Management
-</button>
-
-<button class="navbtn" onclick="openModule('Staff Management',this)">
-<i data-lucide="users-round"></i> Staff Management
-</button>
-
-<button class="navbtn" onclick="openModule('Classes & Sections',this)">
-<i data-lucide="school"></i> Classes & Sections
-</button>
-
-<button class="navbtn" onclick="openModule('Fee Management',this)">
-<i data-lucide="wallet"></i> Fee Management
-</button>
-
-<button class="navbtn" onclick="openModule('Attendance',this)">
-<i data-lucide="calendar-check"></i> Attendance
-</button>
-
-<button class="navbtn" onclick="openModule('Exam & Results',this)">
-<i data-lucide="clipboard-list"></i> Exam & Results
-</button>
-
-<button class="navbtn" onclick="openModule('Reports',this)">
-<i data-lucide="bar-chart-3"></i> Reports
-</button>
-
-<button class="navbtn" onclick="openModule('Toppers',this)">
-<i data-lucide="trophy"></i> Toppers
-</button>
-
-<button class="navbtn" onclick="openModule('School Settings',this)">
-<i data-lucide="settings"></i> School Settings
-</button>
-
+<button class="navbtn active" onclick="goHome()"><i data-lucide="layout-dashboard"></i> Dashboard</button>
+<button class="navbtn" onclick="openModule('Students Management',this)"><i data-lucide="users"></i> Students Management</button>
+<button class="navbtn" onclick="openModule('Staff Management',this)"><i data-lucide="users-round"></i> Staff Management</button>
+<button class="navbtn" onclick="openModule('Classes & Sections',this)"><i data-lucide="school"></i> Classes & Sections</button>
+<button class="navbtn" onclick="openModule('Fee Management',this)"><i data-lucide="wallet"></i> Fee Management</button>
+<button class="navbtn" onclick="openModule('Attendance',this)"><i data-lucide="calendar-check"></i> Attendance</button>
+<button class="navbtn" onclick="openModule('Exam & Results',this)"><i data-lucide="clipboard-list"></i> Exam & Results</button>
+<button class="navbtn" onclick="openModule('Reports',this)"><i data-lucide="bar-chart-3"></i> Reports</button>
+<button class="navbtn" onclick="openModule('Toppers',this)"><i data-lucide="trophy"></i> Toppers</button>
+<button class="navbtn" onclick="openModule('School Settings',this)"><i data-lucide="settings"></i> School Settings</button>
 <div class="side-title" style="margin-top:25px">ACCOUNT</div>
-
-<button class="navbtn logout" onclick="logout()">
-<i data-lucide="log-out"></i> Logout
-</button>
+<button class="navbtn logout" onclick="logout()"><i data-lucide="log-out"></i> Logout</button>
 </aside>
 
 <main class="content">
-
 <div id="homePage">
 <div class="welcome">
 <h2 id="welcomeTitle">Welcome to Edoxs School ERP!</h2>
 <p id="welcomeSchool">Your school management dashboard</p>
 </div>
-
 <div class="section-head">
-<div>
-<h2>School Management</h2>
-<p>Choose a section to get started</p>
+<div><h2>School Management</h2><p>Choose a section to get started</p></div>
 </div>
-</div>
-
 <div class="cards">
-
-<button class="module" onclick="openModule('Students Management')">
-<div class="module-icon"><i data-lucide="users"></i></div>
-<strong>Students Management</strong>
-<small>Manage student records</small>
-</button>
-
-<button class="module" onclick="openModule('Staff Management')">
-<div class="module-icon"><i data-lucide="users-round"></i></div>
-<strong>Staff Management</strong>
-<small>Manage school staff records</small>
-</button>
-
-<button class="module" onclick="openModule('Classes & Sections')">
-<div class="module-icon"><i data-lucide="school"></i></div>
-<strong>Classes & Sections</strong>
-<small>Manage classes and sections</small>
-</button>
-
-<button class="module" onclick="openModule('Fee Management')">
-<div class="module-icon"><i data-lucide="wallet"></i></div>
-<strong>Fee Management</strong>
-<small>Manage school fees</small>
-</button>
-
-<button class="module" onclick="openModule('Attendance')">
-<div class="module-icon"><i data-lucide="calendar-check"></i></div>
-<strong>Attendance</strong>
-<small>Student attendance records</small>
-</button>
-
-<button class="module" onclick="openModule('Exam & Results')">
-<div class="module-icon"><i data-lucide="clipboard-list"></i></div>
-<strong>Exam & Results</strong>
-<small>Exams and student results</small>
-</button>
-
-<button class="module" onclick="openModule('Reports')">
-<div class="module-icon"><i data-lucide="bar-chart-3"></i></div>
-<strong>Reports</strong>
-<small>School reports and summaries</small>
-</button>
-
-<button class="module" onclick="openModule('Toppers')">
-<div class="module-icon"><i data-lucide="trophy"></i></div>
-<strong>Toppers</strong>
-<small>Manage school toppers</small>
-</button>
-
-<button class="module" onclick="openModule('School Settings')">
-<div class="module-icon"><i data-lucide="settings"></i></div>
-<strong>School Settings</strong>
-<small>Manage school information</small>
-</button>
-
+<button class="module" onclick="openModule('Students Management')"><div class="module-icon"><i data-lucide="users"></i></div><strong>Students Management</strong><small>Manage student records</small></button>
+<button class="module" onclick="openModule('Staff Management')"><div class="module-icon"><i data-lucide="users-round"></i></div><strong>Staff Management</strong><small>Manage school staff records</small></button>
+<button class="module" onclick="openModule('Classes & Sections')"><div class="module-icon"><i data-lucide="school"></i></div><strong>Classes & Sections</strong><small>Manage classes and sections</small></button>
+<button class="module" onclick="openModule('Fee Management')"><div class="module-icon"><i data-lucide="wallet"></i></div><strong>Fee Management</strong><small>Manage school fees</small></button>
+<button class="module" onclick="openModule('Attendance')"><div class="module-icon"><i data-lucide="calendar-check"></i></div><strong>Attendance</strong><small>Student attendance records</small></button>
+<button class="module" onclick="openModule('Exam & Results')"><div class="module-icon"><i data-lucide="clipboard-list"></i></div><strong>Exam & Results</strong><small>Exams and student results</small></button>
+<button class="module" onclick="openModule('Reports')"><div class="module-icon"><i data-lucide="bar-chart-3"></i></div><strong>Reports</strong><small>School reports and summaries</small></button>
+<button class="module" onclick="openModule('Toppers')"><div class="module-icon"><i data-lucide="trophy"></i></div><strong>Toppers</strong><small>Manage school toppers</small></button>
+<button class="module" onclick="openModule('School Settings')"><div class="module-icon"><i data-lucide="settings"></i></div><strong>School Settings</strong><small>Manage school information</small></button>
 </div>
-
 <div class="profile">
 <strong>School:</strong> <span id="dashSchool"></span><br>
 <strong>Admin:</strong> <span id="dashOwner"></span><br>
@@ -371,13 +236,10 @@ Edoxs School ERP
 <i data-lucide="construction"></i>
 <h3>Module Setup</h3>
 <p>This section is ready for its feature setup.</p>
-<p style="margin-top:8px;font-size:12px">
-We will connect its database and working features step by step.
-</p>
+<p style="margin-top:8px;font-size:12px">We will connect its database and working features step by step.</p>
 </div>
 </div>
 </div>
-
 </main>
 </div>
 </div>
@@ -385,85 +247,61 @@ We will connect its database and working features step by step.
 <script>
 const SUPABASE_URL="https://pzbdaochpcokbxrgysqx.supabase.co";
 const SUPABASE_KEY="sb_publishable_r38t22l_bzkmk4cLlrmlJg_yS2ofjAK";
-
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 
-/* PASSWORD EYE BUTTON */
 function togglePassword(id,btn){
  const input=$(id);
  if(!input)return;
-
- const showing=input.type==="password";
-
- input.type=showing?"text":"password";
-
- btn.innerHTML=showing
-  ? '<i data-lucide="eye-off"></i>'
-  : '<i data-lucide="eye"></i>';
-
- btn.setAttribute("aria-label",showing?"Hide password":"Show password");
-
- lucide.createIcons();
+ if(input.type==="password"){
+  input.type="text";
+  btn.textContent="Hide";
+ }else{
+  input.type="password";
+  btn.textContent="Show";
+ }
 }
 
 function say(t){
  $("message").textContent=t;
  $("message").style.display="block";
 }
-
 function clearMsg(){
  $("message").textContent="";
  $("message").style.display="none";
 }
-
 function hideForms(){
- ["loginForm","signupForm","forgotForm","resetForm"].forEach(id=>{
-  $(id).classList.add("hidden");
- });
+ ["loginForm","signupForm","forgotForm","resetForm"].forEach(id=>$(id).classList.add("hidden"));
 }
-
 function showLogin(){
- clearMsg();
- hideForms();
+ clearMsg();hideForms();
  $("loginForm").classList.remove("hidden");
  $("tabs").classList.remove("hidden");
  $("loginTab").classList.add("active");
  $("signupTab").classList.remove("active");
- lucide.createIcons();
 }
-
 function showSignup(){
- clearMsg();
- hideForms();
+ clearMsg();hideForms();
  $("signupForm").classList.remove("hidden");
  $("tabs").classList.remove("hidden");
  $("signupTab").classList.add("active");
  $("loginTab").classList.remove("active");
- lucide.createIcons();
 }
-
 function showForgot(){
- clearMsg();
- hideForms();
+ clearMsg();hideForms();
  $("forgotForm").classList.remove("hidden");
  $("tabs").classList.add("hidden");
 }
-
 function showReset(){
- clearMsg();
- hideForms();
+ clearMsg();hideForms();
  $("resetForm").classList.remove("hidden");
  $("tabs").classList.add("hidden");
- lucide.createIcons();
 }
-
 function busy(id,on,normal){
  $(id).disabled=on;
  $(id).textContent=on?"Please wait...":normal;
 }
 
-/* LOAD SCHOOL DASHBOARD */
 async function loadDashboard(user){
  try{
   const {data:members,error}=await db
@@ -475,35 +313,21 @@ async function loadDashboard(user){
 
   if(!members||members.length===0){
    const school=user.user_metadata?.school_name;
-
-   if(!school){
-    throw new Error("School details not found. Please contact support.");
-   }
-
-   const result=await db.rpc(
-    "create_school_for_current_user",
-    {p_school_name:school}
-   );
-
+   if(!school)throw new Error("School details not found. Please contact support.");
+   const result=await db.rpc("create_school_for_current_user",{p_school_name:school});
    if(result.error)throw result.error;
-
    return loadDashboard(user);
   }
 
   const schoolName=members[0].schools?.school_name||"School";
-
   $("dashSchool").textContent=schoolName;
   $("dashOwner").textContent=user.user_metadata?.full_name||"School Admin";
   $("dashEmail").textContent=user.email||"";
-
-  $("welcomeTitle").textContent=
-   "Welcome, "+(user.user_metadata?.full_name||"Admin")+"!";
-
+  $("welcomeTitle").textContent="Welcome, "+(user.user_metadata?.full_name||"Admin")+"!";
   $("welcomeSchool").textContent=schoolName;
 
   $("authArea").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
-
   goHome();
   lucide.createIcons();
 
@@ -514,49 +338,28 @@ async function loadDashboard(user){
  }
 }
 
-/* LOGIN */
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();
  clearMsg();
-
  busy("loginButton",true,"Login to Dashboard");
-
  try{
   const {data,error}=await db.auth.signInWithPassword({
    email:$("loginEmail").value.trim(),
    password:$("loginPassword").value
   });
-
   if(error)throw error;
-
   await loadDashboard(data.user);
-
- }catch(err){
-  say(err.message);
- }finally{
-  busy("loginButton",false,"Login to Dashboard");
- }
+ }catch(err){say(err.message)}
+ finally{busy("loginButton",false,"Login to Dashboard")}
 });
 
-/* SIGNUP */
 $("signupForm").addEventListener("submit",async e=>{
  e.preventDefault();
  clearMsg();
-
  const p=$("signupPassword").value;
-
- if(p!==$("confirmPassword").value){
-  say("Passwords do not match.");
-  return;
- }
-
- if(p.length<8){
-  say("Password must have at least 8 characters.");
-  return;
- }
-
+ if(p!==$("confirmPassword").value){say("Passwords do not match.");return}
+ if(p.length<8){say("Password must have at least 8 characters.");return}
  busy("signupButton",true,"Create School Account");
-
  try{
   const {data,error}=await db.auth.signUp({
    email:$("signupEmail").value.trim(),
@@ -569,98 +372,83 @@ $("signupForm").addEventListener("submit",async e=>{
     emailRedirectTo:location.origin+location.pathname
    }
   });
-
   if(error)throw error;
-
   if(data.session){
    await loadDashboard(data.user);
   }else{
    showLogin();
    say("Account created. Please verify your email, then login.");
   }
-
- }catch(err){
-  say(err.message);
- }finally{
-  busy("signupButton",false,"Create School Account");
- }
+ }catch(err){say(err.message)}
+ finally{busy("signupButton",false,"Create School Account")}
 });
 
-/* FORGOT PASSWORD */
 $("forgotForm").addEventListener("submit",async e=>{
  e.preventDefault();
  clearMsg();
-
  busy("forgotButton",true,"Send Reset Link");
-
  try{
   const {error}=await db.auth.resetPasswordForEmail(
    $("forgotEmail").value.trim(),
    {redirectTo:location.origin+location.pathname}
   );
-
   if(error)throw error;
-
   say("Password reset link sent. Check your email.");
-
- }catch(err){
-  say(err.message);
- }finally{
-  busy("forgotButton",false,"Send Reset Link");
- }
+ }catch(err){say(err.message)}
+ finally{busy("forgotButton",false,"Send Reset Link")}
 });
 
-/* RESET PASSWORD */
 $("resetForm").addEventListener("submit",async e=>{
  e.preventDefault();
  clearMsg();
-
  const p=$("newPassword").value;
-
- if(p!==$("confirmNewPassword").value){
-  say("Passwords do not match.");
-  return;
- }
-
- if(p.length<8){
-  say("Password must have at least 8 characters.");
-  return;
- }
-
+ if(p!==$("confirmNewPassword").value){say("Passwords do not match.");return}
  try{
   const {error}=await db.auth.updateUser({password:p});
-
   if(error)throw error;
-
   await db.auth.signOut();
-
   showLogin();
   say("Password updated. Please login with your new password.");
-
- }catch(err){
-  say(err.message);
- }
+ }catch(err){say(err.message)}
 });
 
-/* DASHBOARD NAVIGATION */
 function openModule(name,btn){
  $("homePage").classList.add("hidden");
  $("modulePage").classList.remove("hidden");
  $("moduleTitle").textContent=name;
-
- document.querySelectorAll(".navbtn").forEach(b=>{
-  b.classList.remove("active");
- });
-
+ document.querySelectorAll(".navbtn").forEach(b=>b.classList.remove("active"));
  if(btn)btn.classList.add("active");
-
  $("sidebar").classList.remove("open");
  lucide.createIcons();
 }
-
 function goHome(){
  $("modulePage").classList.add("hidden");
  $("homePage").classList.remove("hidden");
-
- document.querySelectorAll(".navbtn").forEach(b=>{
-  b.classL
+ document.querySelectorAll(".navbtn").forEach(b=>b.classList.remove("active"));
+ const home=document.querySelector(".navbtn");
+ if(home)home.classList.add("active");
+ $("sidebar").classList.remove("open");
+ lucide.createIcons();
+}
+function toggleMenu(){
+ $("sidebar").classList.toggle("open");
+}
+async function logout(){
+ await db.auth.signOut();
+ $("dashboard").classList.add("hidden");
+ $("authArea").classList.remove("hidden");
+ showLogin();
+}
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="PASSWORD_RECOVERY")showReset();
+});
+async function start(){
+ const {data,error}=await db.auth.getSession();
+ if(error){say(error.message);return}
+ if(data.session)await loadDashboard(data.session.user);
+}
+lucide.createIcons();
+start();
+</script>
+</body>
+</html>
