@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edoxs School ERP</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{
+ min-height:100vh;
+ background:linear-gradient(135deg,#eef2ff,#e0e7ff,#f5f3ff);
+ display:flex;align-items:center;justify-content:center;
+ padding:20px;color:#172554
+}
+.container{
+ width:100%;max-width:430px;background:white;
+ padding:30px 25px;border-radius:22px;
+ box-shadow:0 15px 45px rgba(30,41,90,.13)
+}
+.logo{
+ width:65px;height:65px;border-radius:18px;
+ background:linear-gradient(135deg,#4f46e5,#7c3aed);
+ color:white;display:flex;align-items:center;
+ justify-content:center;font-size:27px;font-weight:bold;
+ margin:0 auto 15px
+}
+h1{text-align:center;font-size:25px;color:#312e81}
+.subtitle{text-align:center;color:#64748b;font-size:13px;margin:8px 0 25px}
+.tabs{display:flex;background:#f1f5f9;padding:5px;border-radius:12px;margin-bottom:22px}
+.tabs button{
+ flex:1;border:0;padding:12px 5px;border-radius:9px;
+ background:transparent;color:#64748b;font-weight:bold;cursor:pointer
+}
+.tabs button.active{background:white;color:#4338ca;box-shadow:0 2px 8px #00000012}
+label{display:block;font-size:13px;font-weight:bold;margin:14px 0 7px}
+input{
+ width:100%;padding:14px;border:1px solid #dbe2ef;
+ border-radius:10px;font-size:14px;outline:none
+}
+input:focus{border-color:#6366f1}
+.main-btn{
+ width:100%;padding:15px;border:0;border-radius:11px;
+ background:linear-gradient(100deg,#4f46e5,#7c3aed);
+ color:white;font-size:15px;font-weight:bold;margin-top:22px;cursor:pointer
+}
+.forgot{text-align:right;margin-top:12px}
+.forgot a{font-size:13px;color:#4f46e5;text-decoration:none}
+.note{text-align:center;font-size:12px;color:#94a3b8;margin-top:22px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="container">
+
+ <div class="logo">E</div>
+ <h1>Edoxs School ERP</h1>
+ <p class="subtitle">Smart School Management System</p>
+
+ <div class="tabs">
+  <button id="loginTab" class="active" onclick="showLogin()">Login</button>
+  <button id="signupTab" onclick="showSignup()">Create Account</button>
+ </div>
+
+ <form id="loginForm" onsubmit="demoMessage(event,'Login')">
+  <label>School Email Address</label>
+  <input type="email" placeholder="Enter school email" required>
+
+  <label>Password</label>
+  <input type="password" placeholder="Enter password" required>
+
+  <div class="forgot">
+   <a href="#" onclick="showForgot();return false;">Forgot Password?</a>
+  </div>
+
+  <button class="main-btn" type="submit">Login to Dashboard</button>
+ </form>
+
+ <form id="signupForm" class="hidden" onsubmit="demoMessage(event,'Account creation')">
+  <label>School Name</label>
+  <input type="text" placeholder="Enter school name" required>
+
+  <label>Owner / Admin Name</label>
+  <input type="text" placeholder="Enter your name" required>
+
+  <label>Email Address</label>
+  <input type="email" placeholder="Enter email address" required>
+
+  <label>Create Password</label>
+  <input type="password" minlength="6" placeholder="Minimum 6 characters" required>
+
+  <label>Confirm Password</label>
+  <input type="password" minlength="6" placeholder="Confirm password" required>
+
+  <button class="main-btn" type="submit">Create School Account</button>
+ </form>
+
+ <form id="forgotForm" class="hidden" onsubmit="demoMessage(event,'Password reset')">
+  <label>Registered Email Address</label>
+  <input type="email" placeholder="Enter registered email" required>
+  <button class="main-btn" type="submit">Reset Password</button>
+  <p class="forgot"><a href="#" onclick="showLogin();return false;">Back to Login</a></p>
+ </form>
+
+ <p class="note">© 2026 Edoxs School ERP. All rights reserved.</p>
+</div>
+
+<script>
+const loginForm=document.getElementById("loginForm");
+const signupForm=document.getElementById("signupForm");
+const forgotForm=document.getElementById("forgotForm");
+const loginTab=document.getElementById("loginTab");
+const signupTab=document.getElementById("signupTab");
+
+function showLogin(){
+ loginForm.classList.remove("hidden");
+ signupForm.classList.add("hidden");
+ forgotForm.classList.add("hidden");
+ loginTab.classList.add("active");
+ signupTab.classList.remove("active");
+}
+function showSignup(){
+ loginForm.classList.add("hidden");
+ signupForm.classList.remove("hidden");
+ forgotForm.classList.add("hidden");
+ signupTab.classList.add("active");
+ loginTab.classList.remove("active");
+}
+function showForgot(){
+ loginForm.classList.add("hidden");
+ signupForm.classList.add("hidden");
+ forgotForm.classList.remove("hidden");
+}
+function demoMessage(event,type){
+ event.preventDefault();
+ if(type==="Account creation"){
+  const p=signupForm.querySelectorAll('input[type="password"]');
+  if(p[0].value!==p[1].value){
+   alert("Passwords do not match.");
+   return;
+  }
+ }
+ alert(type+" feature will be connected securely in the next setup step.");
+}
+</script>
+</body>
+</html>
