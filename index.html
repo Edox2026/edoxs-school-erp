@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Edoxs School ERP</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -16,7 +15,7 @@ body{background:#f3f5ff;color:#1e293b;min-height:100vh}
 button{cursor:pointer}
 .auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
 .authbox{background:white;width:100%;max-width:440px;padding:28px 24px;border-radius:22px;box-shadow:0 12px 40px #1e295a18}
-.logo{width:62px;height:62px;background:linear-gradient(135deg,#4f46e5,#7c3aed);border-radius:18px;color:white;display:grid;place-items:center;font-size:28px;font-weight:bold;margin:auto auto 14px}
+.logo{width:62px;height:62px;background:linear-gradient(135deg,#4f46e5,#7c3aed);border-radius:18px;color:white;display:grid;place-items:center;font-size:28px;font-weight:bold;margin:0 auto 14px}
 h1{text-align:center;color:#312e81;font-size:25px}
 .subtitle{text-align:center;color:#64748b;margin:9px 0 23px;font-size:13px}
 .tabs{display:flex;background:#f1f5f9;padding:5px;border-radius:10px;margin-bottom:20px}
@@ -30,7 +29,7 @@ a{color:#4f46e5;text-decoration:none;font-size:13px}
 .message{display:none;background:#eef2ff;color:#3730a3;padding:12px;border-radius:9px;font-size:13px;margin-bottom:12px;overflow-wrap:anywhere}
 footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:22px}
 
-/* DASHBOARD */
+/* Dashboard */
 .app{min-height:100vh}
 .topbar{height:68px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 18px;box-shadow:0 2px 10px #00000008;position:sticky;top:0;z-index:5}
 .brand{display:flex;align-items:center;gap:10px;color:#312e81;font-size:18px;font-weight:bold}
@@ -41,7 +40,7 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:22px}
 .sidebar{width:235px;background:white;padding:20px 13px;flex-shrink:0;border-right:1px solid #e9eaf4}
 .side-title{font-size:11px;color:#94a3b8;font-weight:bold;margin:10px 10px 13px}
 .navbtn{width:100%;display:flex;align-items:center;gap:12px;border:0;background:transparent;padding:13px 12px;border-radius:10px;color:#475569;text-align:left;font-size:13px;font-weight:600;margin:4px 0}
-.navbtn svg{width:19px;height:19px}
+.navbtn svg{width:19px;height:19px;flex-shrink:0}
 .navbtn.active,.navbtn:hover{background:#eef2ff;color:#4f46e5}
 .content{flex:1;padding:25px;min-width:0}
 .welcome{background:linear-gradient(115deg,#4f46e5,#7c3aed);color:white;padding:25px;border-radius:17px;margin-bottom:23px}
@@ -50,13 +49,15 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:22px}
 .section-head{display:flex;align-items:center;justify-content:space-between;margin:20px 0 15px}
 .section-head h2{font-size:19px;color:#1e293b}
 .section-head p{font-size:12px;color:#94a3b8;margin-top:5px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.module{background:white;border:1px solid #edf0f8;border-radius:15px;padding:20px 15px;min-height:135px;text-align:left;box-shadow:0 5px 18px #33415508;transition:.2s;color:#1e293b}
+
+/* Three column dashboard */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.module{background:white;border:1px solid #edf0f8;border-radius:15px;padding:17px 13px;min-width:0;min-height:135px;text-align:left;box-shadow:0 5px 18px #33415508;transition:.2s;color:#1e293b}
 .module:active{transform:scale(.98)}
-.module-icon{height:47px;width:47px;border-radius:13px;background:#eef2ff;color:#4f46e5;display:grid;place-items:center;margin-bottom:14px}
-.module-icon svg{width:24px;height:24px}
-.module strong{font-size:14px;display:block}
-.module small{display:block;color:#94a3b8;font-size:11px;margin-top:6px}
+.module-icon{height:43px;width:43px;border-radius:12px;background:#eef2ff;color:#4f46e5;display:grid;place-items:center;margin-bottom:12px}
+.module-icon svg{width:23px;height:23px}
+.module strong{font-size:13px;display:block;line-height:1.35;overflow-wrap:anywhere}
+.module small{display:block;color:#94a3b8;font-size:10px;margin-top:6px;line-height:1.4}
 .pagebox{background:white;padding:22px;border-radius:16px;min-height:250px}
 .backbtn{border:0;background:#eef2ff;color:#4f46e5;border-radius:9px;padding:10px 13px;margin-bottom:20px;font-weight:bold}
 .module-empty{margin-top:30px;text-align:center;color:#94a3b8}
@@ -66,22 +67,31 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:22px}
 .mobile-menu{display:none}
 
 @media(max-width:650px){
- .sidebar{display:none;position:fixed;top:68px;bottom:0;left:0;z-index:10;width:250px;box-shadow:10px 0 30px #0002}
- .sidebar.open{display:block}
- .content{padding:16px}
- .welcome{padding:21px}
- .welcome h2{font-size:20px}
- .cards{gap:11px}
- .module{padding:16px 12px;min-height:125px}
- .module strong{font-size:12px}
- .module small{font-size:10px}
- .mobile-menu{display:block}
+.sidebar{display:none;position:fixed;top:68px;bottom:0;left:0;z-index:10;width:250px;box-shadow:10px 0 30px #0002;overflow-y:auto}
+.sidebar.open{display:block}
+.content{padding:16px}
+.welcome{padding:21px}
+.welcome h2{font-size:20px}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.module{padding:13px 9px;min-height:120px;border-radius:12px}
+.module-icon{height:36px;width:36px;margin-bottom:10px}
+.module-icon svg{width:20px;height:20px}
+.module strong{font-size:11px}
+.module small{font-size:9px}
+.mobile-menu{display:block}
+.brand{font-size:15px}
+}
+@media(max-width:360px){
+.cards{gap:6px}
+.module{padding:10px 7px}
+.module strong{font-size:10px}
+.module small{font-size:8px}
 }
 </style>
 </head>
 <body>
 
-<!-- LOGIN AND REGISTRATION -->
+<!-- AUTHENTICATION -->
 <div class="auth" id="authArea">
 <div class="authbox">
 <div class="logo">E</div>
@@ -132,11 +142,12 @@ footer{text-align:center;color:#94a3b8;font-size:12px;margin-top:22px}
 <input id="confirmNewPassword" type="password" minlength="8" required>
 <button class="mainbtn">Update Password</button>
 </form>
+
 <footer>© 2026 Edoxs School ERP. All rights reserved.</footer>
 </div>
 </div>
 
-<!-- DASHBOARD -->
+<!-- MAIN DASHBOARD -->
 <div class="app hidden" id="dashboard">
 <header class="topbar">
 <div class="brand">
@@ -153,19 +164,24 @@ Edoxs School ERP
 <div class="layout">
 <aside class="sidebar" id="sidebar">
 <div class="side-title">MAIN MENU</div>
-<button class="navbtn active" onclick="goHome(this)"><i data-lucide="layout-dashboard"></i> Dashboard</button>
+
+<button class="navbtn active" onclick="goHome()"><i data-lucide="layout-dashboard"></i> Dashboard</button>
 <button class="navbtn" onclick="openModule('Students Management',this)"><i data-lucide="users"></i> Students Management</button>
+<button class="navbtn" onclick="openModule('Staff Management',this)"><i data-lucide="users-round"></i> Staff Management</button>
 <button class="navbtn" onclick="openModule('Classes & Sections',this)"><i data-lucide="school"></i> Classes & Sections</button>
 <button class="navbtn" onclick="openModule('Fee Management',this)"><i data-lucide="wallet"></i> Fee Management</button>
 <button class="navbtn" onclick="openModule('Attendance',this)"><i data-lucide="calendar-check"></i> Attendance</button>
 <button class="navbtn" onclick="openModule('Exam & Results',this)"><i data-lucide="clipboard-list"></i> Exam & Results</button>
 <button class="navbtn" onclick="openModule('Reports',this)"><i data-lucide="bar-chart-3"></i> Reports</button>
+<button class="navbtn" onclick="openModule('Toppers',this)"><i data-lucide="trophy"></i> Toppers</button>
 <button class="navbtn" onclick="openModule('School Settings',this)"><i data-lucide="settings"></i> School Settings</button>
+
 <div class="side-title" style="margin-top:25px">ACCOUNT</div>
 <button class="navbtn logout" onclick="logout()"><i data-lucide="log-out"></i> Logout</button>
 </aside>
 
 <main class="content">
+
 <div id="homePage">
 <div class="welcome">
 <h2 id="welcomeTitle">Welcome to Edoxs School ERP!</h2>
@@ -180,10 +196,17 @@ Edoxs School ERP
 </div>
 
 <div class="cards">
+
 <button class="module" onclick="openModule('Students Management')">
 <div class="module-icon"><i data-lucide="users"></i></div>
 <strong>Students Management</strong>
 <small>Manage student records</small>
+</button>
+
+<button class="module" onclick="openModule('Staff Management')">
+<div class="module-icon"><i data-lucide="users-round"></i></div>
+<strong>Staff Management</strong>
+<small>Manage school staff records</small>
 </button>
 
 <button class="module" onclick="openModule('Classes & Sections')">
@@ -216,11 +239,18 @@ Edoxs School ERP
 <small>School reports and summaries</small>
 </button>
 
+<button class="module" onclick="openModule('Toppers')">
+<div class="module-icon"><i data-lucide="trophy"></i></div>
+<strong>Toppers</strong>
+<small>Manage school toppers</small>
+</button>
+
 <button class="module" onclick="openModule('School Settings')">
 <div class="module-icon"><i data-lucide="settings"></i></div>
 <strong>School Settings</strong>
 <small>Manage school information</small>
 </button>
+
 </div>
 
 <div class="profile">
@@ -242,6 +272,7 @@ Edoxs School ERP
 </div>
 </div>
 </div>
+
 </main>
 </div>
 </div>
@@ -294,10 +325,11 @@ function busy(id,on,normal){
 
 async function loadDashboard(user){
  try{
-  let {data:members,error}=await db
+  const {data:members,error}=await db
    .from("school_members")
    .select("school_id,role,schools(school_name)")
    .eq("user_id",user.id);
+
   if(error)throw error;
 
   if(!members||members.length===0){
@@ -319,6 +351,7 @@ async function loadDashboard(user){
   $("dashboard").classList.remove("hidden");
   goHome();
   lucide.createIcons();
+
  }catch(e){
   $("authArea").classList.remove("hidden");
   $("dashboard").classList.add("hidden");
@@ -327,7 +360,9 @@ async function loadDashboard(user){
 }
 
 $("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();clearMsg();busy("loginButton",true);
+ e.preventDefault();
+ clearMsg();
+ busy("loginButton",true,"Login to Dashboard");
  try{
   const {data,error}=await db.auth.signInWithPassword({
    email:$("loginEmail").value.trim(),
@@ -340,11 +375,12 @@ $("loginForm").addEventListener("submit",async e=>{
 });
 
 $("signupForm").addEventListener("submit",async e=>{
- e.preventDefault();clearMsg();
+ e.preventDefault();
+ clearMsg();
  const p=$("signupPassword").value;
  if(p!==$("confirmPassword").value){say("Passwords do not match.");return}
  if(p.length<8){say("Password must have at least 8 characters.");return}
- busy("signupButton",true);
+ busy("signupButton",true,"Create School Account");
  try{
   const {data,error}=await db.auth.signUp({
    email:$("signupEmail").value.trim(),
@@ -369,7 +405,9 @@ $("signupForm").addEventListener("submit",async e=>{
 });
 
 $("forgotForm").addEventListener("submit",async e=>{
- e.preventDefault();clearMsg();busy("forgotButton",true);
+ e.preventDefault();
+ clearMsg();
+ busy("forgotButton",true,"Send Reset Link");
  try{
   const {error}=await db.auth.resetPasswordForEmail(
    $("forgotEmail").value.trim(),
@@ -382,7 +420,8 @@ $("forgotForm").addEventListener("submit",async e=>{
 });
 
 $("resetForm").addEventListener("submit",async e=>{
- e.preventDefault();clearMsg();
+ e.preventDefault();
+ clearMsg();
  const p=$("newPassword").value;
  if(p!==$("confirmNewPassword").value){say("Passwords do not match.");return}
  try{
@@ -403,7 +442,8 @@ function openModule(name,btn){
  $("sidebar").classList.remove("open");
  lucide.createIcons();
 }
-function goHome(btn){
+
+function goHome(){
  $("modulePage").classList.add("hidden");
  $("homePage").classList.remove("hidden");
  document.querySelectorAll(".navbtn").forEach(b=>b.classList.remove("active"));
@@ -412,23 +452,28 @@ function goHome(btn){
  $("sidebar").classList.remove("open");
  lucide.createIcons();
 }
+
 function toggleMenu(){
  $("sidebar").classList.toggle("open");
 }
+
 async function logout(){
  await db.auth.signOut();
  $("dashboard").classList.add("hidden");
  $("authArea").classList.remove("hidden");
  showLogin();
 }
+
 db.auth.onAuthStateChange((event,session)=>{
  if(event==="PASSWORD_RECOVERY")showReset();
 });
+
 async function start(){
  const {data,error}=await db.auth.getSession();
  if(error){say(error.message);return}
  if(data.session)await loadDashboard(data.session.user);
 }
+
 lucide.createIcons();
 start();
 </script>
