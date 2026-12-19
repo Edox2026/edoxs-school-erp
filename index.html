@@ -5,34 +5,37 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Edoxs School ERP</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{
  min-height:100vh;
  background:linear-gradient(135deg,#eef2ff,#e0e7ff,#f5f3ff);
  display:flex;align-items:center;justify-content:center;
- padding:20px;color:#172554
+ padding:18px;color:#172554
 }
 .container{
- width:100%;max-width:430px;background:white;
- padding:30px 25px;border-radius:22px;
- box-shadow:0 15px 45px rgba(30,41,90,.13)
+ width:100%;max-width:440px;background:white;
+ padding:28px 24px;border-radius:22px;
+ box-shadow:0 15px 45px #1e295a20
 }
 .logo{
  width:65px;height:65px;border-radius:18px;
  background:linear-gradient(135deg,#4f46e5,#7c3aed);
  color:white;display:flex;align-items:center;
- justify-content:center;font-size:27px;font-weight:bold;
+ justify-content:center;font-size:28px;font-weight:bold;
  margin:0 auto 15px
 }
 h1{text-align:center;font-size:25px;color:#312e81}
-.subtitle{text-align:center;color:#64748b;font-size:13px;margin:8px 0 25px}
+.subtitle{text-align:center;color:#64748b;font-size:13px;margin:8px 0 24px}
 .tabs{display:flex;background:#f1f5f9;padding:5px;border-radius:12px;margin-bottom:22px}
 .tabs button{
  flex:1;border:0;padding:12px 5px;border-radius:9px;
  background:transparent;color:#64748b;font-weight:bold;cursor:pointer
 }
-.tabs button.active{background:white;color:#4338ca;box-shadow:0 2px 8px #00000012}
+.tabs button.active{background:white;color:#4338ca;box-shadow:0 2px 8px #0001}
 label{display:block;font-size:13px;font-weight:bold;margin:14px 0 7px}
 input{
  width:100%;padding:14px;border:1px solid #dbe2ef;
@@ -44,104 +47,360 @@ input:focus{border-color:#6366f1}
  background:linear-gradient(100deg,#4f46e5,#7c3aed);
  color:white;font-size:15px;font-weight:bold;margin-top:22px;cursor:pointer
 }
-.forgot{text-align:right;margin-top:12px}
-.forgot a{font-size:13px;color:#4f46e5;text-decoration:none}
+.main-btn:disabled{opacity:.6}
+.link{text-align:right;margin-top:12px}
+.link a{font-size:13px;color:#4f46e5;text-decoration:none}
 .note{text-align:center;font-size:12px;color:#94a3b8;margin-top:22px}
-.hidden{display:none}
+.hidden{display:none!important}
+.message{
+ padding:12px;border-radius:10px;background:#eef2ff;
+ color:#3730a3;font-size:13px;margin:12px 0;line-height:1.5;
+ display:none;overflow-wrap:anywhere
+}
+.dashboard{text-align:center}
+.dashboard h2{margin:20px 0 10px;color:#312e81}
+.dashboard p{color:#64748b;font-size:14px;line-height:1.6}
+.info{
+ margin-top:22px;padding:17px;background:#f1f5ff;
+ border-radius:12px;text-align:left;font-size:13px;line-height:1.8;
+ overflow-wrap:anywhere
+}
 </style>
 </head>
+
 <body>
 <div class="container">
 
- <div class="logo">E</div>
- <h1>Edoxs School ERP</h1>
- <p class="subtitle">Smart School Management System</p>
+<div class="logo">E</div>
+<h1>Edoxs School ERP</h1>
+<p class="subtitle">Smart School Management System</p>
 
- <div class="tabs">
-  <button id="loginTab" class="active" onclick="showLogin()">Login</button>
-  <button id="signupTab" onclick="showSignup()">Create Account</button>
- </div>
+<div id="authArea">
 
- <form id="loginForm" onsubmit="demoMessage(event,'Login')">
-  <label>School Email Address</label>
-  <input type="email" placeholder="Enter school email" required>
+<div class="tabs" id="tabs">
+<button id="loginTab" class="active" onclick="showLogin()">Login</button>
+<button id="signupTab" onclick="showSignup()">Create Account</button>
+</div>
 
-  <label>Password</label>
-  <input type="password" placeholder="Enter password" required>
+<div id="message" class="message"></div>
 
-  <div class="forgot">
-   <a href="#" onclick="showForgot();return false;">Forgot Password?</a>
-  </div>
+<form id="loginForm">
+<label>Email Address</label>
+<input id="loginEmail" type="email" placeholder="Enter school email" required>
 
-  <button class="main-btn" type="submit">Login to Dashboard</button>
- </form>
+<label>Password</label>
+<input id="loginPassword" type="password" placeholder="Enter password" required>
 
- <form id="signupForm" class="hidden" onsubmit="demoMessage(event,'Account creation')">
-  <label>School Name</label>
-  <input type="text" placeholder="Enter school name" required>
+<div class="link">
+<a href="#" onclick="showForgot();return false;">Forgot Password?</a>
+</div>
 
-  <label>Owner / Admin Name</label>
-  <input type="text" placeholder="Enter your name" required>
+<button class="main-btn" id="loginButton">Login to Dashboard</button>
+</form>
 
-  <label>Email Address</label>
-  <input type="email" placeholder="Enter email address" required>
+<form id="signupForm" class="hidden">
+<label>School Name</label>
+<input id="schoolName" type="text" maxlength="150" placeholder="Enter school name" required>
 
-  <label>Create Password</label>
-  <input type="password" minlength="6" placeholder="Minimum 6 characters" required>
+<label>Owner / Admin Name</label>
+<input id="ownerName" type="text" placeholder="Enter your name" required>
 
-  <label>Confirm Password</label>
-  <input type="password" minlength="6" placeholder="Confirm password" required>
+<label>Email Address</label>
+<input id="signupEmail" type="email" placeholder="Enter email address" required>
 
-  <button class="main-btn" type="submit">Create School Account</button>
- </form>
+<label>Create Password</label>
+<input id="signupPassword" type="password" minlength="8" placeholder="Minimum 8 characters" required>
 
- <form id="forgotForm" class="hidden" onsubmit="demoMessage(event,'Password reset')">
-  <label>Registered Email Address</label>
-  <input type="email" placeholder="Enter registered email" required>
-  <button class="main-btn" type="submit">Reset Password</button>
-  <p class="forgot"><a href="#" onclick="showLogin();return false;">Back to Login</a></p>
- </form>
+<label>Confirm Password</label>
+<input id="confirmPassword" type="password" minlength="8" placeholder="Confirm password" required>
 
- <p class="note">© 2026 Edoxs School ERP. All rights reserved.</p>
+<button class="main-btn" id="signupButton">Create School Account</button>
+</form>
+
+<form id="forgotForm" class="hidden">
+<label>Registered Email Address</label>
+<input id="forgotEmail" type="email" placeholder="Enter registered email" required>
+<button class="main-btn" id="forgotButton">Send Reset Link</button>
+<div class="link"><a href="#" onclick="showLogin();return false;">Back to Login</a></div>
+</form>
+
+<form id="resetForm" class="hidden">
+<label>New Password</label>
+<input id="newPassword" type="password" minlength="8" placeholder="Enter new password" required>
+<label>Confirm New Password</label>
+<input id="confirmNewPassword" type="password" minlength="8" placeholder="Confirm new password" required>
+<button class="main-btn">Update Password</button>
+</form>
+
+</div>
+
+<div id="dashboard" class="dashboard hidden">
+<div style="font-size:45px">🎓</div>
+<h2>Welcome to Edoxs School ERP</h2>
+<p>Your school account is connected successfully.</p>
+<div class="info">
+<strong>School Name:</strong>
+<div id="dashSchool">Loading...</div>
+<br>
+<strong>Admin Name:</strong>
+<div id="dashOwner">Loading...</div>
+<br>
+<strong>Email:</strong>
+<div id="dashEmail">Loading...</div>
+<br>
+<strong>Student ID Format:</strong>
+<div>SSA123R</div>
+</div>
+<button class="main-btn" onclick="logout()">Logout</button>
+</div>
+
+<p class="note">© 2026 Edoxs School ERP. All rights reserved.</p>
 </div>
 
 <script>
-const loginForm=document.getElementById("loginForm");
-const signupForm=document.getElementById("signupForm");
-const forgotForm=document.getElementById("forgotForm");
-const loginTab=document.getElementById("loginTab");
-const signupTab=document.getElementById("signupTab");
+const SUPABASE_URL = "https://pzbdaochpcokbxrgysqx.supabase.co";
+const SUPABASE_KEY = "sb_publishable_r38t22l_bzkmk4cLlrmlJg_yS2ofjAK";
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+
+function message(text){
+ const box=$("message");
+ box.textContent=text;
+ box.style.display="block";
+}
+
+function clearMessage(){
+ $("message").style.display="none";
+ $("message").textContent="";
+}
+
+function busy(button,on,text){
+ button.disabled=on;
+ if(on) button.textContent="Please wait...";
+ else button.textContent=text;
+}
 
 function showLogin(){
- loginForm.classList.remove("hidden");
- signupForm.classList.add("hidden");
- forgotForm.classList.add("hidden");
- loginTab.classList.add("active");
- signupTab.classList.remove("active");
+ clearMessage();
+ $("loginForm").classList.remove("hidden");
+ $("signupForm").classList.add("hidden");
+ $("forgotForm").classList.add("hidden");
+ $("resetForm").classList.add("hidden");
+ $("tabs").classList.remove("hidden");
+ $("loginTab").classList.add("active");
+ $("signupTab").classList.remove("active");
 }
+
 function showSignup(){
- loginForm.classList.add("hidden");
- signupForm.classList.remove("hidden");
- forgotForm.classList.add("hidden");
- signupTab.classList.add("active");
- loginTab.classList.remove("active");
+ clearMessage();
+ $("loginForm").classList.add("hidden");
+ $("signupForm").classList.remove("hidden");
+ $("forgotForm").classList.add("hidden");
+ $("resetForm").classList.add("hidden");
+ $("tabs").classList.remove("hidden");
+ $("signupTab").classList.add("active");
+ $("loginTab").classList.remove("active");
 }
+
 function showForgot(){
- loginForm.classList.add("hidden");
- signupForm.classList.add("hidden");
- forgotForm.classList.remove("hidden");
+ clearMessage();
+ $("loginForm").classList.add("hidden");
+ $("signupForm").classList.add("hidden");
+ $("forgotForm").classList.remove("hidden");
+ $("resetForm").classList.add("hidden");
+ $("tabs").classList.add("hidden");
 }
-function demoMessage(event,type){
- event.preventDefault();
- if(type==="Account creation"){
-  const p=signupForm.querySelectorAll('input[type="password"]');
-  if(p[0].value!==p[1].value){
-   alert("Passwords do not match.");
-   return;
+
+function showReset(){
+ clearMessage();
+ $("loginForm").classList.add("hidden");
+ $("signupForm").classList.add("hidden");
+ $("forgotForm").classList.add("hidden");
+ $("resetForm").classList.remove("hidden");
+ $("tabs").classList.add("hidden");
+}
+
+async function loadDashboard(user){
+ try{
+  const {data:members,error}=await db
+   .from("school_members")
+   .select("school_id,role,schools(school_name)")
+   .eq("user_id",user.id);
+
+  if(error) throw error;
+
+  if(!members || members.length===0){
+   const schoolName=user.user_metadata?.school_name;
+
+   if(!schoolName){
+    throw new Error("School registration details not found. Please contact support.");
+   }
+
+   const {error:createError}=await db.rpc(
+    "create_school_for_current_user",
+    {p_school_name:schoolName}
+   );
+
+   if(createError) throw createError;
+
+   return await loadDashboard(user);
   }
+
+  $("dashSchool").textContent=members[0].schools?.school_name || "School";
+  $("dashOwner").textContent=user.user_metadata?.full_name || "School Admin";
+  $("dashEmail").textContent=user.email || "";
+
+  $("authArea").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+ }catch(error){
+  message(error.message);
  }
- alert(type+" feature will be connected securely in the next setup step.");
 }
+
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ clearMessage();
+ const btn=$("loginButton");
+ busy(btn,true);
+
+ try{
+  const {data,error}=await db.auth.signInWithPassword({
+   email:$("loginEmail").value.trim(),
+   password:$("loginPassword").value
+  });
+  if(error) throw error;
+  await loadDashboard(data.user);
+ }catch(error){
+  message(error.message);
+ }finally{
+  busy(btn,false,"Login to Dashboard");
+ }
+});
+
+$("signupForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ clearMessage();
+
+ const name=$("schoolName").value.trim();
+ const owner=$("ownerName").value.trim();
+ const email=$("signupEmail").value.trim();
+ const password=$("signupPassword").value;
+ const confirm=$("confirmPassword").value;
+
+ if(password!==confirm){
+  message("Passwords do not match.");
+  return;
+ }
+ if(password.length<8){
+  message("Password must have at least 8 characters.");
+  return;
+ }
+
+ const btn=$("signupButton");
+ busy(btn,true);
+
+ try{
+  const {data,error}=await db.auth.signUp({
+   email,
+   password,
+   options:{
+    data:{
+     school_name:name,
+     full_name:owner
+    },
+    emailRedirectTo:window.location.origin
+   }
+  });
+
+  if(error) throw error;
+
+  if(data.session){
+   await loadDashboard(data.user);
+  }else{
+   message("Account created! Please check your email and click the verification link. After verification, return here and login.");
+   showLogin();
+   message("Account created! Please verify your email, then login.");
+  }
+ }catch(error){
+  message(error.message);
+ }finally{
+  busy(btn,false,"Create School Account");
+ }
+});
+
+$("forgotForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ clearMessage();
+ const btn=$("forgotButton");
+ busy(btn,true);
+
+ try{
+  const {error}=await db.auth.resetPasswordForEmail(
+   $("forgotEmail").value.trim(),
+   {redirectTo:window.location.origin}
+  );
+  if(error) throw error;
+  message("Password reset link sent. Please check your email.");
+ }catch(error){
+  message(error.message);
+ }finally{
+  busy(btn,false,"Send Reset Link");
+ }
+});
+
+$("resetForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ clearMessage();
+
+ const p=$("newPassword").value;
+ const cp=$("confirmNewPassword").value;
+
+ if(p!==cp){
+  message("Passwords do not match.");
+  return;
+ }
+
+ try{
+  const {error}=await db.auth.updateUser({password:p});
+  if(error) throw error;
+  message("Password updated successfully. Please login again.");
+  await db.auth.signOut();
+  $("dashboard").classList.add("hidden");
+  $("authArea").classList.remove("hidden");
+  showLogin();
+  message("Password updated successfully. You can now login.");
+ }catch(error){
+  message(error.message);
+ }
+});
+
+async function logout(){
+ await db.auth.signOut();
+ $("dashboard").classList.add("hidden");
+ $("authArea").classList.remove("hidden");
+ showLogin();
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="PASSWORD_RECOVERY"){
+  showReset();
+ }
+});
+
+async function startApp(){
+ const {data,error}=await db.auth.getSession();
+ if(error){
+  message(error.message);
+  return;
+ }
+ if(data.session){
+  await loadDashboard(data.session.user);
+ }
+}
+
+startApp();
 </script>
 </body>
 </html>
