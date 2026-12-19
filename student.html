@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Students Management | Edoxs School ERP</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--primary:#4f46e5;--purple:#7c3aed;--ink:#1e293b;--muted:#64748b;--line:#e7eaf3;--bg:#f4f6ff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font-weight:700}.hidden{display:none!important}
+.top{height:64px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 18px;box-shadow:0 2px 12px #1725540c;position:sticky;top:0;z-index:5}.brand{font-weight:800;color:#312e81}.top-actions{display:flex;gap:8px}.btn{background:linear-gradient(100deg,var(--primary),var(--purple));color:#fff}.light{background:#eef2ff;color:#4338ca}.danger{background:#fee2e2;color:#b91c1c}
+.wrap{max-width:1200px;margin:auto;padding:22px}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.heading h1{margin:0;color:#312e81;font-size:25px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;margin-top:16px;box-shadow:0 6px 20px #17255408}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{background:#f8faff;border:1px solid #edf0fa;border-radius:12px;padding:14px}.stat b{display:block;color:var(--primary);font-size:25px;margin-bottom:5px}.code{font-size:25px;font-weight:800;letter-spacing:3px;text-align:center;color:var(--primary);background:#eef2ff;border-radius:10px;padding:13px;margin:12px 0}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #dbe2ef;border-radius:9px;font:inherit;font-size:14px;background:white;color:var(--ink)}textarea{min-height:72px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.full{grid-column:1/-1}.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.table-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.search{max-width:360px}.tablewrap{overflow:auto;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}th,td{padding:11px;border-bottom:1px solid var(--line);text-align:left}th{background:#f8faff;color:#475569}td button{padding:7px 9px;font-size:11px;margin:2px}.notice{padding:12px;border-radius:9px;background:#eef2ff;color:#3730a3;font-size:13px;margin-top:12px}.error{background:#fef2f2;color:#b91c1c}.success{background:#ecfdf5;color:#047857}.empty{text-align:center;padding:22px;color:var(--muted)}
+@media(max-width:650px){.wrap{padding:14px}.top{padding:0 12px}.brand{font-size:14px}.heading h1{font-size:21px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:14px}.search{max-width:none;width:100%}.stats{gap:8px}.stat{padding:11px}.stat b{font-size:21px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">🟣 Edoxs School ERP</div><div class="top-actions"><button class="light" onclick="goDashboard()">← Dashboard</button><button class="danger" onclick="logout()">Logout</button></div></header>
+<main class="wrap">
+<div class="heading"><div><h1>Students Management</h1><p class="muted" id="schoolLabel">Loading school information...</p></div><button class="light" onclick="loadStudents()">↻ Refresh</button></div>
+<div id="notice" class="notice hidden"></div>
+<section class="card" id="codeCard">
+<h3>School Code Setup</h3><p class="muted">Apne school ke liye 3 English letters ka unique code set karein. Save hone ke baad code lock ho jayega. Student ID automatically generate hogi.</p>
+<div class="code" id="schoolCodeCurrent">Not Set</div>
+<div id="schoolCodeForm"><label>3-Letter School Code</label><input id="schoolCodeInput" maxlength="3" placeholder="Example: ABC" style="text-transform:uppercase;max-width:220px"><button class="btn" id="saveCodeBtn" onclick="saveSchoolCode()">Save School Code</button></div>
+<p id="schoolCodeLocked" class="muted hidden">School code saved and locked.</p>
+</section>
+<div id="studentArea" class="hidden">
+<div class="stats">
+<div class="stat"><b id="totalStudents">0</b><span>Total Students</span></div>
+<div class="stat"><b id="activeStudents">0</b><span>Active Students</span></div>
+</div>
+<section class="card">
+<h3 id="formTitle">Add New Student</h3>
+<form id="studentForm">
+<input type="hidden" id="editStudentId">
+<div class="grid">
+<div><label>Student Name *</label><input id="studentName" required maxlength="150"></div>
+<div><label>Father's Name</label><input id="fatherName" maxlength="150"></div>
+<div><label>Mother's Name</label><input id="motherName" maxlength="150"></div>
+<div><label>Date of Birth</label><input id="dob" type="date"></div>
+<div><label>Gender</label><select id="gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+<div><label>Class</label><input id="className" maxlength="50" placeholder="Example: Class 10"></div>
+<div><label>Section</label><input id="section" maxlength="20" placeholder="Example: A"></div>
+<div><label>Admission Number</label><input id="admissionNumber" maxlength="50"></div>
+<div><label>Mobile Number</label><input id="phone" maxlength="20" inputmode="tel"></div>
+<div><label>Admission Date</label><input id="admissionDate" type="date"></div>
+<div><label>Status</label><select id="studentStatus"><option>Active</option><option>Inactive</option></select></div>
+<div class="full"><label>Address</label><textarea id="address" maxlength="1000"></textarea></div>
+</div>
+<div class="form-actions"><button class="btn" id="saveStudentBtn">Save Student</button><button class="light hidden" type="button" id="cancelEditBtn" onclick="cancelEdit()">Cancel Edit</button></div>
+</form>
+</section>
+<section class="card">
+<div class="table-top"><div><h3 style="margin:0">Student Records</h3><p class="muted" style="margin:5px 0 0">Student IDs are generated automatically by the database.</p></div><input class="search" id="studentSearch" placeholder="Search name, ID, class or phone..." oninput="renderStudents()"></div>
+<div class="tablewrap"><table><thead><tr><th>Student ID</th><th>Name</th><th>Father</th><th>Class / Section</th><th>Phone</th><th>Status</th><th>Actions</th></tr></thead><tbody id="studentsTable"></tbody></table></div>
+<p id="studentEmpty" class="empty hidden">No students found.</p>
+</section>
+</div>
+</main>
+<script>
+const SUPABASE_URL="https://pzbdaochpcokbxrgysqx.supabase.co";
+const SUPABASE_KEY="sb_publishable_r38t22l_bzkmk4cLlrmlJg_yS2ofjAK";
+const $=id=>document.getElementById(id);
+let db=null,currentUser=null,activeSchoolId=null,activeSchoolCode=null,students=[];
+function showNotice(msg,isError=false,isSuccess=false){$("notice").textContent=msg;$("notice").classList.remove("hidden","error","success");if(isError)$("notice").classList.add("error");if(isSuccess)$("notice").classList.add("success")}
+function clearNotice(){$("notice").classList.add("hidden")}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function goDashboard(){location.href="index.html"}
+async function logout(){if(db)await db.auth.signOut();location.href="index.html"}
+async function init(){
+ try{
+  if(!window.supabase){throw new Error("Supabase library did not load. Please refresh the page.");}
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  const {data:{session},error}=await db.auth.getSession();if(error)throw error;
+  if(!session){location.replace("index.html");return;}
+  currentUser=session.user;
+  const {data:members,error:memberError}=await db.from("school_members").select("school_id,role,schools(school_name,school_code)").eq("user_id",currentUser.id);
+  if(memberError)throw memberError;
+  if(!members||!members.length)throw new Error("Your school membership was not found. Please sign in again.");
+  activeSchoolId=members[0].school_id;activeSchoolCode=members[0].schools?.school_code||null;
+  $("schoolLabel").textContent=members[0].schools?.school_name||"Your School";
+  if(activeSchoolCode){$("schoolCodeCurrent").textContent=activeSchoolCode;$("schoolCodeForm").classList.add("hidden");$("schoolCodeLocked").classList.remove("hidden");$("studentArea").classList.remove("hidden");await loadStudents();}
+  else{$("schoolCodeCurrent").textContent="Not Set";$("schoolCodeForm").classList.remove("hidden");$("schoolCodeLocked").classList.add("hidden");$("studentArea").classList.add("hidden");}
+ }catch(err){showNotice("Loading error: "+(err.message||err),true)}
+}
+async function saveSchoolCode(){
+ const code=$("schoolCodeInput").value.trim().toUpperCase();
+ if(!/^[A-Z]{3}$/.test(code)){showNotice("Please enter exactly 3 English letters (A-Z).",true);return;}
+ const b=$("saveCodeBtn");b.disabled=true;b.textContent="Saving...";
+ try{const {error}=await db.rpc("set_school_code",{p_school_id:activeSchoolId,p_school_code:code});if(error)throw error;activeSchoolCode=code;$("schoolCodeCurrent").textContent=code;$("schoolCodeForm").classList.add("hidden");$("schoolCodeLocked").classList.remove("hidden");$("studentArea").classList.remove("hidden");showNotice("School code saved successfully: "+code,false,true);await loadStudents();}
+ catch(err){showNotice("Could not save school code: "+(err.message||err),true)}
+ finally{b.disabled=false;b.textContent="Save School Code"}
+}
+function studentPayload(){return{school_id:activeSchoolId,student_name:$("studentName").value.trim(),father_name:$("fatherName").value.trim()||null,mother_name:$("motherName").value.trim()||null,date_of_birth:$("dob").value||null,gender:$("gender").value||null,class_name:$("className").value.trim()||null,section:$("section").value.trim()||null,admission_number:$("admissionNumber").value.trim()||null,phone:$("phone").value.trim()||null,address:$("address").value.trim()||null,admission_date:$("admissionDate").value||null,status:$("studentStatus").value}}
+async function saveStudent(e){
+ e.preventDefault();const id=$("editStudentId").value,b=$("saveStudentBtn");b.disabled=true;b.textContent="Saving...";
+ try{let query;if(id){const payload=studentPayload();delete payload.school_id;query=db.from("students").update(payload).eq("id",id).eq("school_id",activeSchoolId)}else{query=db.from("students").insert(studentPayload())}
+ const {error}=await query;if(error)throw error;cancelEdit();await loadStudents();showNotice(id?"Student record updated.":"Student added successfully.",false,true);
+ }catch(err){showNotice("Save error: "+(err.message||err),true)}finally{b.disabled=false;b.textContent="Save Student"}
+}
+async function loadStudents(){
+ if(!activeSchoolId)return;
+ const {data,error}=await db.from("students").select("id,student_code,student_name,father_name,mother_name,date_of_birth,gender,class_name,section,admission_number,phone,admission_date,address,status,created_at").eq("school_id",activeSchoolId).order("created_at",{ascending:false});
+ if(error){showNotice("Could not load students: "+error.message,true);return}
+ students=data||[];renderStudents();
+}
+function renderStudents(){
+ const q=($("studentSearch").value||"").toLowerCase();
+ const rows=students.filter(s=>[s.student_code,s.student_name,s.class_name,s.section,s.phone,s.father_name].some(v=>(v||"").toLowerCase().includes(q)));
+ $("totalStudents").textContent=students.length;$("activeStudents").textContent=students.filter(s=>s.status==="Active").length;
+ $("studentsTable").innerHTML=rows.map(s=>`<tr><td><b>${esc(s.student_code||"Pending")}</b></td><td>${esc(s.student_name||"")}</td><td>${esc(s.father_name||"")}</td><td>${esc((s.class_name||"")+(s.section?" - "+s.section:""))}</td><td>${esc(s.phone||"")}</td><td>${esc(s.status||"")}</td><td><button class="light" onclick="editStudent('${s.id}')">Edit</button><button class="danger" onclick="deleteStudent('${s.id}')">Delete</button></td></tr>`).join("");
+ $("studentEmpty").classList.toggle("hidden",rows.length>0);
+}
+function editStudent(id){
+ const s=students.find(x=>x.id===id);if(!s)return;
+ $("editStudentId").value=id;$("studentName").value=s.student_name||"";$("fatherName").value=s.father_name||"";$("motherName").value=s.mother_name||"";$("dob").value=s.date_of_birth||"";$("gender").value=s.gender||"";$("className").value=s.class_name||"";$("section").value=s.section||"";$("admissionNumber").value=s.admission_number||"";$("phone").value=s.phone||"";$("admissionDate").value=s.admission_date||"";$("studentStatus").value=s.status||"Active";$("address").value=s.address||"";
+ $("formTitle").textContent="Edit Student";$("saveStudentBtn").textContent="Update Student";$("cancelEditBtn").classList.remove("hidden");$("studentForm").scrollIntoView({behavior:"smooth"});
+}
+async function deleteStudent(id){
+ const s=students.find(x=>x.id===id);if(!s||!confirm("Delete student "+s.student_name+"? This cannot be undone."))return;
+ const {error}=await db.from("students").delete().eq("id",id).eq("school_id",activeSchoolId);
+ if(error){showNotice("Delete error: "+error.message,true);return}await loadStudents();showNotice("Student deleted.",false,true);
+}
+function cancelEdit(){$("studentForm").reset();$("editStudentId").value="";$("formTitle").textContent="Add New Student";$("saveStudentBtn").textContent="Save Student";$("cancelEditBtn").classList.add("hidden")}
+$("studentForm").addEventListener("submit",saveStudent);
+init();
+</script>
+</body>
+</html>
