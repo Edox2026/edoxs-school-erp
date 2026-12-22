@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+,<!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
@@ -45,7 +45,7 @@ button{border:0;border-radius:11px;padding:13px 18px;font-weight:700;font-size:1
 <div class="field"><label>UPI ID</label><input id="upiId" placeholder="schoolname@upi"></div>
 <div class="field"><label>UPI Account Name</label><input id="upiName" placeholder="School Name"></div>
 <div class="field full"><label>Payment QR Code Image</label><input id="paymentQr" type="file" accept="image/*"><div class="preview" id="qrPreview"></div></div>
-<div class="field full"><label>Principal WhatsApp Number *</label><input id="whatsapp" type="tel" placeholder="91XXXXXXXXXX"><small>Country code सहित लिखें, उदाहरण: 919876543210. + और spaces के बिना।</small></div>
+<div class="field full"><label>Principal WhatsApp Number *</label><input id="whatsapp" type="tel" inputmode="numeric" placeholder="9876543210"><small>सिर्फ 10 अंकों का भारतीय मोबाइल नंबर लिखें। +91 country code अपने-आप जुड़ जाएगा।</small></div>
 </div>
 </section>
 <section class="card">
@@ -116,10 +116,10 @@ async function saveSettings(){
   if(!schoolId)throw new Error("School load नहीं हुआ। कृपया page refresh करके login करें।");
   const address=$("schoolAddress").value.trim();
   const fee=Number($("fee").value);
-  const wa=$("whatsapp").value.replace(/\D/g,"");
+  let wa=$("whatsapp").value.replace(/\D/g,"");\n  if(wa.length===10) wa="91"+wa;\n  else if(wa.length===11 && wa.startsWith("0")) wa="91"+wa.slice(1);
   if(!address)throw new Error("School address भरना जरूरी है।");
   if($("fee").value===""||!Number.isFinite(fee)||fee<0)throw new Error("Valid Admission Fee भरें।");
-  if(!wa||wa.length<10||wa.length>15)throw new Error("Principal WhatsApp number country code सहित भरें।");
+  if(!wa||!wa.startsWith("91")||wa.length!==12)throw new Error("कृपया सही 10 अंकों का भारतीय मोबाइल नंबर भरें। Country code +91 अपने-आप जुड़ जाएगा।");
   const [logo,qr,esign]=await Promise.all([
    uploadIfSelected("schoolLogo","school-logo",currentSettings.school_logo_path),
    uploadIfSelected("paymentQr","payment-qr",currentSettings.payment_qr_path),
