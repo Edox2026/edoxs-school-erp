@@ -1,4 +1,4 @@
-,<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
@@ -25,32 +25,32 @@ button{border:0;border-radius:11px;padding:13px 18px;font-weight:700;font-size:1
 </head>
 <body>
 <header><div class="wrap">
-<div class="topline"><div><h1>School Management Settings</h1><p>Edoxs School ERP · स्कूल की जानकारी और Admission Payment सेटिंग</p></div><span class="schooltag" id="schoolTag">Loading school…</span></div>
+<div class="topline"><div><h1>School Management Settings</h1><p>Edoxs School ERP · School Information and Admission Payment Settings</p></div><span class="schooltag" id="schoolTag">Loading school…</span></div>
 </div></header>
 <main>
 <div id="message" class="status"></div>
 <section class="card">
 <h2>🏫 School Information</h2>
 <div class="grid">
-<div class="field full"><label>School Name</label><input id="schoolName" readonly><small>School का नाम आपके registered school record से लिया जाएगा।</small></div>
-<div class="field full"><label>School Address *</label><textarea id="schoolAddress" rows="3" placeholder="पूरा स्कूल पता लिखें"></textarea></div>
-<div class="field full"><label>School Logo</label><input id="schoolLogo" type="file" accept="image/*"><div class="preview" id="logoPreview"></div><small>PNG/JPG/WebP image. Private storage में सुरक्षित upload होगा।</small></div>
+<div class="field full"><label>School Name</label><input id="schoolName" readonly><small>The school name is taken from your registered school record.</small></div>
+<div class="field full"><label>School Address *</label><textarea id="schoolAddress" rows="3" placeholder="Enter the complete school address"></textarea></div>
+<div class="field full"><label>School Logo</label><input id="schoolLogo" type="file" accept="image/*"><div class="preview" id="logoPreview"></div><small>PNG/JPG/WebP image. The file will be uploaded securely to private storage.</small></div>
 </div>
 </section>
 <section class="card">
 <h2>💳 Admission Fee & Payment</h2>
 <div class="grid">
-<div class="field"><label>Admission Fee (₹) *</label><input id="fee" type="number" min="0" step="0.01" placeholder="जैसे 500"></div>
+<div class="field"><label>Admission Fee (₹) *</label><input id="fee" type="number" min="0" step="0.01" placeholder="Example: 500"></div>
 <div class="field"><label>Fee Title</label><input id="feeTitle" placeholder="Admission Fee"></div>
 <div class="field"><label>UPI ID</label><input id="upiId" placeholder="schoolname@upi"></div>
 <div class="field"><label>UPI Account Name</label><input id="upiName" placeholder="School Name"></div>
 <div class="field full"><label>Payment QR Code Image</label><input id="paymentQr" type="file" accept="image/*"><div class="preview" id="qrPreview"></div></div>
-<div class="field full"><label>Principal WhatsApp Number *</label><input id="whatsapp" type="tel" inputmode="numeric" placeholder="9876543210"><small>सिर्फ 10 अंकों का भारतीय मोबाइल नंबर लिखें। +91 country code अपने-आप जुड़ जाएगा।</small></div>
+<div class="field full"><label>Principal WhatsApp Number *</label><input id="whatsapp" type="tel" inputmode="numeric" placeholder="9876543210"><small>Enter only the 10-digit Indian mobile number. The +91 country code will be added automatically.</small></div>
 </div>
 </section>
 <section class="card">
 <h2>✍️ Principal eSign</h2>
-<div class="field"><label>Principal Signature Image</label><input id="esign" type="file" accept="image/*"><div class="preview" id="esignPreview"></div><small>साफ signature image upload करें। Verified receipt पर इसका उपयोग होगा।</small></div>
+<div class="field"><label>Principal Signature Image</label><input id="esign" type="file" accept="image/*"><div class="preview" id="esignPreview"></div><small>Upload a clear signature image. It will appear on verified receipts.</small></div>
 </section>
 <section class="card">
 <div class="hint" style="margin-bottom:14px">Save करने पर settings इसी school के साथ जुड़ेंगी। Logo, QR और eSign private storage में रहेंगे।</div>
@@ -70,13 +70,13 @@ async function previewExisting(path,target){
  const el=$(target);el.innerHTML="";
  if(!path)return;
  const {data,error}=await db.storage.from(BUCKET).createSignedUrl(path,3600);
- if(error){el.textContent="पहले से upload की गई file सुरक्षित है।";return;}
+ if(error){el.textContent="The previously uploaded file is safe and remains saved.";return;}
  const img=document.createElement("img");img.src=data.signedUrl;img.alt="Uploaded preview";el.appendChild(img);
 }
 async function uploadIfSelected(inputId,folder,oldPath){
  const file=$(inputId).files[0];if(!file)return oldPath||null;
- if(file.size>10*1024*1024)throw new Error("हर image/file का maximum size 10 MB है।");
- if(!file.type.startsWith("image/"))throw new Error("कृपया image file चुनें।");
+ if(file.size>10*1024*1024)throw new Error("The maximum file size is 10 MB.");
+ if(!file.type.startsWith("image/"))throw new Error("Please select an image file.");
  const path=schoolId+"/"+folder+"/"+crypto.randomUUID()+"."+ext(file);
  const {error}=await db.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type});
  if(error)throw error;
@@ -85,15 +85,15 @@ async function uploadIfSelected(inputId,folder,oldPath){
 async function init(){
  try{
   const {data:{session},error:se}=await db.auth.getSession();
-  if(se)throw se;if(!session){message("पहले Edoxs School ERP में login करें।","error");return;}
+  if(se)throw se;if(!session){message("Please log in to Edoxs School ERP first.","error");return;}
   currentUser=session.user;
   const {data:member,error}=await db.from("school_members").select("school_id,role,schools(school_name,school_code)").eq("user_id",currentUser.id).limit(1).maybeSingle();
-  if(error)throw error;if(!member){message("इस account से कोई school membership नहीं मिली।","error");return;}
+  if(error)throw error;if(!member){message("No school membership was found for this account.","error");return;}
   schoolId=member.school_id;schoolNameFromDb=member.schools?.school_name||"";
   $("schoolName").value=schoolNameFromDb;
   $("schoolTag").textContent=schoolNameFromDb||"Your School";
   const role=String(member.role||"").toLowerCase();
-  if(!["principal","admin","owner"].includes(role)){message("Settings बदलने के लिए Principal/Admin/Owner access जरूरी है।","error");$("saveBtn").disabled=true;return;}
+  if(!["principal","admin","owner"].includes(role)){message("Principal, Admin, or Owner access is required to change these settings.","error");$("saveBtn").disabled=true;return;}
   const {data,error:err}=await db.from("school_admission_settings").select("*").eq("school_id",schoolId).maybeSingle();
   if(err)throw err;
   currentSettings=data||{};
@@ -113,13 +113,13 @@ async function init(){
 async function saveSettings(){
  const btn=$("saveBtn");btn.disabled=true;btn.textContent="Saving…";
  try{
-  if(!schoolId)throw new Error("School load नहीं हुआ। कृपया page refresh करके login करें।");
+  if(!schoolId)throw new Error("School details could not be loaded. Please refresh the page and log in again.");
   const address=$("schoolAddress").value.trim();
   const fee=Number($("fee").value);
   let wa=$("whatsapp").value.replace(/\D/g,"");\n  if(wa.length===10) wa="91"+wa;\n  else if(wa.length===11 && wa.startsWith("0")) wa="91"+wa.slice(1);
-  if(!address)throw new Error("School address भरना जरूरी है।");
-  if($("fee").value===""||!Number.isFinite(fee)||fee<0)throw new Error("Valid Admission Fee भरें।");
-  if(!wa||!wa.startsWith("91")||wa.length!==12)throw new Error("कृपया सही 10 अंकों का भारतीय मोबाइल नंबर भरें। Country code +91 अपने-आप जुड़ जाएगा।");
+  if(!address)throw new Error("Please enter the school address.");
+  if($("fee").value===""||!Number.isFinite(fee)||fee<0)throw new Error("Please enter a valid admission fee.");
+  if(!wa||!wa.startsWith("91")||wa.length!==12)throw new Error("Please enter a valid 10-digit Indian mobile number. The +91 country code will be added automatically.");
   const [logo,qr,esign]=await Promise.all([
    uploadIfSelected("schoolLogo","school-logo",currentSettings.school_logo_path),
    uploadIfSelected("paymentQr","payment-qr",currentSettings.payment_qr_path),
@@ -146,7 +146,7 @@ async function saveSettings(){
    previewExisting(data.payment_qr_path,"qrPreview"),
    previewExisting(data.principal_esign_path,"esignPreview")
   ]);
-  message("School Settings successfully save हो गईं।","ok");
+  message("School settings saved successfully.","ok");
  }catch(e){message("Save error: "+(e.message||e),"error");}
  finally{btn.disabled=false;btn.textContent="Save School Settings";}
 }
