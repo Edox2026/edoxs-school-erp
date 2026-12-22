@@ -32,7 +32,7 @@ button{border:0;border-radius:11px;padding:13px 18px;font-weight:700;font-size:1
 <section class="card">
 <h2>🏫 School Information</h2>
 <div class="grid">
-<div class="field full"><label>School Name</label><input id="schoolName" readonly><small>The school name is taken from your registered school record.</small></div>
+<div class="field full"><label>School Name</label><input id="schoolName" type="text" placeholder="Enter school name" autocomplete="organization"><small>Enter the official school name. This name will appear on admission receipts.</small></div>
 <div class="field full"><label>School Address *</label><textarea id="schoolAddress" rows="3" placeholder="Enter the complete school address"></textarea></div>
 <div class="field full"><label>School Logo</label><input id="schoolLogo" type="file" accept="image/*"><div class="preview" id="logoPreview"></div><small>PNG/JPG/WebP image. The file will be uploaded securely to private storage.</small></div>
 </div>
@@ -97,6 +97,8 @@ async function init(){
   const {data,error:err}=await db.from("school_admission_settings").select("*").eq("school_id",schoolId).maybeSingle();
   if(err)throw err;
   currentSettings=data||{};
+  $("schoolName").value=data?.school_name||schoolNameFromDb;
+  $("schoolTag").textContent=data?.school_name||schoolNameFromDb||"Your School";
   $("schoolAddress").value=data?.school_address||"";
   $("fee").value=data?.admission_fee??"";
   $("feeTitle").value=data?.fee_title||"Admission Fee";
@@ -114,9 +116,11 @@ async function saveSettings(){
  const btn=$("saveBtn");btn.disabled=true;btn.textContent="Saving…";
  try{
   if(!schoolId)throw new Error("School details could not be loaded. Please refresh the page and log in again.");
+  const schoolName=$("schoolName").value.trim();
   const address=$("schoolAddress").value.trim();
   const fee=Number($("fee").value);
   let wa=$("whatsapp").value.replace(/\D/g,"");\n  if(wa.length===10) wa="91"+wa;\n  else if(wa.length===11 && wa.startsWith("0")) wa="91"+wa.slice(1);
+  if(!schoolName)throw new Error("Please enter the school name.");
   if(!address)throw new Error("Please enter the school address.");
   if($("fee").value===""||!Number.isFinite(fee)||fee<0)throw new Error("Please enter a valid admission fee.");
   if(!wa||!wa.startsWith("91")||wa.length!==12)throw new Error("Please enter a valid 10-digit Indian mobile number. The +91 country code will be added automatically.");
@@ -127,6 +131,7 @@ async function saveSettings(){
   ]);
   const payload={
    school_id:schoolId,
+   school_name:schoolName,
    admission_fee:fee,
    fee_title:$("feeTitle").value.trim()||"Admission Fee",
    upi_id:$("upiId").value.trim()||null,
@@ -141,6 +146,7 @@ async function saveSettings(){
   const {data,error}=await db.from("school_admission_settings").upsert(payload,{onConflict:"school_id"}).select().single();
   if(error)throw error;
   currentSettings=data;
+  $("schoolTag").textContent=schoolName;
   await Promise.all([
    previewExisting(data.school_logo_path,"logoPreview"),
    previewExisting(data.payment_qr_path,"qrPreview"),
