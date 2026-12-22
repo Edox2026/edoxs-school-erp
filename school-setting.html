@@ -120,7 +120,8 @@ async function saveSettings(){
   const address=$("schoolAddress").value.trim();
   const fee=Number($("fee").value);
   let wa=$("whatsapp").value.replace(/\D/g,"");
-  if(wa.length===10) wa="91"+wa;\n  else if(wa.length===11 && wa.startsWith("0")) wa="91"+wa.slice(1);
+  if(wa.length===10) wa="91"+wa;
+  else if(wa.length===11 && wa.startsWith("0")) wa="91"+wa.slice(1);
   if(!schoolName)throw new Error("Please enter the school name.");
   if(!address)throw new Error("Please enter the school address.");
   if($("fee").value===""||!Number.isFinite(fee)||fee<0)throw new Error("Please enter a valid admission fee.");
