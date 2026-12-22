@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -25,7 +25,7 @@ button{border:0;border-radius:11px;padding:13px 18px;font-weight:700;font-size:1
 </head>
 <body>
 <header><div class="wrap">
-<div class="topline"><div><h1>School Management Settings</h1><p>Edoxs School ERP · School Information and Admission Payment Settings</p></div><span class="schooltag" id="schoolTag">Loading school…</span></div>
+<div class="topline"><div><h1>School Management Settings</h1><p>Edoxs School ERP · School Information and Admission Payment Settings</p></div><span class="schooltag" id="schoolTag">Loading school...</span></div>
 </div></header>
 <main>
 <div id="message" class="status"></div>
@@ -119,7 +119,8 @@ async function saveSettings(){
   const schoolName=$("schoolName").value.trim();
   const address=$("schoolAddress").value.trim();
   const fee=Number($("fee").value);
-  let wa=$("whatsapp").value.replace(/\D/g,"");\n  if(wa.length===10) wa="91"+wa;\n  else if(wa.length===11 && wa.startsWith("0")) wa="91"+wa.slice(1);
+  let wa=$("whatsapp").value.replace(/\D/g,"");
+  if(wa.length===10) wa="91"+wa;\n  else if(wa.length===11 && wa.startsWith("0")) wa="91"+wa.slice(1);
   if(!schoolName)throw new Error("Please enter the school name.");
   if(!address)throw new Error("Please enter the school address.");
   if($("fee").value===""||!Number.isFinite(fee)||fee<0)throw new Error("Please enter a valid admission fee.");
