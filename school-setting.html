@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>School Settings | Edoxs School ERP</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--p:#5b45d6;--b:#2878e8;--ink:#20243a;--muted:#69718a;--line:#e6e8f0;--bg:#f5f6fc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,#5141c8,#2878e8);color:#fff;padding:22px 16px}
+header .wrap{max-width:900px;margin:auto}h1{font-size:23px;margin:0 0 6px}header p{margin:0;opacity:.9;font-size:13px}
+main{max-width:900px;margin:20px auto;padding:0 13px 40px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:15px;box-shadow:0 5px 18px #20243a0a}
+h2{font-size:17px;margin:0 0 15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{display:flex;flex-direction:column;gap:7px}.full{grid-column:1/-1}label{font-size:13px;font-weight:700;color:#424962}
+input,textarea{width:100%;padding:12px;border:1px solid #d9ddea;border-radius:10px;font-size:15px;background:#fff;color:var(--ink)}input:focus,textarea:focus{outline:2px solid #d9d4ff;border-color:var(--p)}
+input[type=file]{padding:9px;font-size:13px}small,.hint{color:var(--muted);font-size:12px;line-height:1.5}
+.preview{display:flex;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap}.preview img{width:70px;height:70px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fafaff;padding:4px}
+button{border:0;border-radius:11px;padding:13px 18px;font-weight:700;font-size:14px;cursor:pointer}
+.primary{background:linear-gradient(120deg,var(--p),var(--b));color:white;width:100%}.secondary{background:#eef0ff;color:#5141c8}
+.actions{display:flex;gap:10px;align-items:center}.status{padding:11px 13px;border-radius:10px;background:#f0f3ff;color:#39436c;font-size:13px;margin-bottom:14px;display:none}.status.error{background:#fff0f0;color:#a12626}.status.ok{background:#edfff4;color:#176b3a}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.schooltag{font-size:12px;background:#ffffff26;padding:6px 10px;border-radius:20px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:15px}header{padding:19px 15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="topline"><div><h1>School Management Settings</h1><p>Edoxs School ERP · School Information and Admission Payment Settings</p></div><span class="schooltag" id="schoolTag">Loading school...</span></div>
+</div></header>
+<main>
+<div id="message" class="status"></div>
+<section class="card" id="schoolCodeCard">
+<h2>🔐 Student ID School Code</h2>
+<p class="hint">Set your unique 3-letter school code once. It becomes locked after saving and is used automatically when generating every new Student ID.</p>
+<div id="schoolCodeStatus" class="hint" style="margin:10px 0;font-weight:700">Loading school code...</div>
+<div id="schoolCodeEditor" class="field" style="max-width:420px;display:none">
+<label for="schoolCodeInput">3-Letter School Code</label>
+<input id="schoolCodeInput" maxlength="3" minlength="3" placeholder="Example: EDX" style="text-transform:uppercase">
+<small>Use exactly three English letters (A–Z). This code cannot be changed after saving.</small>
+<button type="button" class="secondary" id="saveSchoolCodeBtn" onclick="saveSchoolCode()">Save & Lock School Code</button>
+</div>
+</section>
+<section class="card">
+<h2>🏫 School Information</h2>
+<div class="grid">
+<div class="field full"><label>School Name</label><input id="schoolName" type="text" placeholder="Enter school name" autocomplete="organization"><small>Enter the official school name. This name will appear on admission receipts.</small></div>
+<div class="field full"><label>School Address *</label><textarea id="schoolAddress" rows="3" placeholder="Enter the complete school address"></textarea></div>
+<div class="field full"><label>School Logo</label><input id="schoolLogo" type="file" accept="image/*"><div class="preview" id="logoPreview"></div><small>PNG/JPG/WebP image. The file will be uploaded securely to private storage.</small></div>
+</div>
+</section>
+<section class="card">
+<h2>💳 Admission Fee & Payment</h2>
+<div class="grid">
+<div class="field"><label>Admission Fee (₹) *</label><input id="fee" type="number" min="0" step="0.01" placeholder="Example: 500"></div>
+<div class="field"><label>Fee Title</label><input id="feeTitle" placeholder="Admission Fee"></div>
+<div class="field"><label>UPI ID</label><input id="upiId" placeholder="schoolname@upi"></div>
+<div class="field"><label>UPI Account Name</label><input id="upiName" placeholder="School Name"></div>
+<div class="field full"><label>Payment QR Code Image</label><input id="paymentQr" type="file" accept="image/*"><div class="preview" id="qrPreview"></div></div>
+<div class="field full"><label>Principal WhatsApp Number *</label><input id="whatsapp" type="tel" inputmode="numeric" placeholder="9876543210"><small>Enter only the 10-digit Indian mobile number. The +91 country code will be added automatically.</small></div>
+</div>
+</section>
+<section class="card">
+<h2>✍️ Principal eSign</h2>
+<div class="field"><label>Principal Signature Image</label><input id="esign" type="file" accept="image/*"><div class="preview" id="esignPreview"></div><small>Upload a clear signature image. It will appear on verified receipts.</small></div>
+</section>
+<section class="card">
+<div class="hint" style="margin-bottom:14px">These settings will be saved for this school. The logo, QR code, and e-signature will be stored securely in private storage.</div>
+<button class="primary" id="saveBtn" onclick="saveSettings()">Save School Settings</button>
+</section>
+</main>
+<script>
+const SUPABASE_URL = "https://pzbdaochpcokbxrgysqx.supabase.co";
+const SUPABASE_KEY = "sb_publishable_r38t22l_bzkmk4cLlrmlJg_yS2ofjAK";
+const BUCKET = "school-private-files";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let currentUser=null, schoolId=null, currentSettings={}, schoolNameFromDb="", currentSchoolCode="", currentRole="";
+const $ = id => document.getElementById(id);
+function message(text,type=""){const el=$("message");el.textContent=text;el.className="status "+type;el.style.display="block";window.scrollTo({top:0,behavior:"smooth"});}
+function ext(file){const n=(file.name.split(".").pop()||"png").toLowerCase().replace(/[^a-z0-9]/g,"");return n||"png";}
+async function previewExisting(path,target){
+ const el=$(target);el.innerHTML="";
+ if(!path)return;
+ const {data,error}=await db.storage.from(BUCKET).createSignedUrl(path,3600);
+ if(error){el.textContent="The previously uploaded file is safe and remains saved.";return;}
+ const img=document.createElement("img");img.src=data.signedUrl;img.alt="Uploaded preview";el.appendChild(img);
+}
+async function uploadIfSelected(inputId,folder,oldPath){
+ const file=$(inputId).files[0];if(!file)return oldPath||null;
+ if(file.size>10*1024*1024)throw new Error("The maximum file size is 10 MB.");
+ if(!file.type.startsWith("image/"))throw new Error("Please select an image file.");
+ const path=schoolId+"/"+folder+"/"+crypto.randomUUID()+"."+ext(file);
+ const {error}=await db.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type});
+ if(error)throw error;
+ return path;
+}
+function renderSchoolCode(){
+ const status=$("schoolCodeStatus"),editor=$("schoolCodeEditor");
+ if(currentSchoolCode){status.textContent="School Code: "+currentSchoolCode+" — Saved and locked.";editor.style.display="none";}
+ else{status.textContent="No school code has been set yet.";if(["owner","admin","principal"].includes(currentRole))editor.style.display="flex";else{editor.style.display="none";status.textContent+=" Ask the school owner/admin to set it.";}}
+}
+async function saveSchoolCode(){
+ const input=$("schoolCodeInput"),btn=$("saveSchoolCodeBtn"),code=input.value.trim().toUpperCase();
+ if(!/^[A-Z]{3}$/.test(code)){message("Enter exactly 3 English letters (A-Z).","error");return;}
+ if(!schoolId) return;
+ btn.disabled=true;btn.textContent="Saving...";
+ try{
+  const {error}=await db.rpc("set_school_code",{p_school_id:schoolId,p_school_code:code});
+  if(error)throw error;
+  currentSchoolCode=code;renderSchoolCode();message("School code saved and locked successfully.","ok");
+ }catch(e){message("Could not save school code: "+(e.message||e),"error");}
+ finally{btn.disabled=false;btn.textContent="Save & Lock School Code";}
+}
+async function init(){
+ try{
+  const {data:{session},error:se}=await db.auth.getSession();
+  if(se)throw se;if(!session){message("Please log in to Edoxs School ERP first.","error");return;}
+  currentUser=session.user;
+  const {data:member,error}=await db.from("school_members").select("school_id,role,schools(school_name,school_code)").eq("user_id",currentUser.id).limit(1).maybeSingle();
+  if(error)throw error;if(!member){message("No school membership was found for this account.","error");return;}
+  schoolId=member.school_id;schoolNameFromDb=member.schools?.school_name||"";currentSchoolCode=member.schools?.school_code||"";currentRole=String(member.role||"").toLowerCase();
+  renderSchoolCode();
+  $("schoolName").value=schoolNameFromDb;
+  $("schoolTag").textContent=schoolNameFromDb||"Your School";
+  const role=String(member.role||"").toLowerCase();
+  if(!["principal","admin","owner"].includes(role)){message("Principal, Admin, or Owner access is required to change these settings.","error");$("saveBtn").disabled=true;return;}
+  const {data,error:err}=await db.from("school_admission_settings").select("*").eq("school_id",schoolId).maybeSingle();
+  if(err)throw err;
+  currentSettings=data||{};
+  $("schoolName").value=data?.school_name||schoolNameFromDb;
+  $("schoolTag").textContent=data?.school_name||schoolNameFromDb||"Your School";
+  $("schoolAddress").value=data?.school_address||"";
+  $("fee").value=data?.admission_fee??"";
+  $("feeTitle").value=data?.fee_title||"Admission Fee";
+  $("upiId").value=data?.upi_id||"";
+  $("upiName").value=data?.upi_name||"";
+  $("whatsapp").value=data?.principal_whatsapp||"";
+  await Promise.all([
+   previewExisting(data?.school_logo_path,"logoPreview"),
+   previewExisting(data?.payment_qr_path,"qrPreview"),
+   previewExisting(data?.principal_esign_path,"esignPreview")
+  ]);
+ }catch(e){message("Load error: "+(e.message||e),"error");}
+}
+async function saveSettings(){
+ const btn=$("saveBtn");btn.disabled=true;btn.textContent="Saving…";
+ try{
+  if(!schoolId)throw new Error("School details could not be loaded. Please refresh the page and log in again.");
+  const schoolName=$("schoolName").value.trim();
+  const address=$("schoolAddress").value.trim();
+  const fee=Number($("fee").value);
+  let wa=$("whatsapp").value.replace(/\D/g,"");
+  if(wa.length===10) wa="91"+wa;
+  else if(wa.length===11 && wa.startsWith("0")) wa="91"+wa.slice(1);
+  if(!schoolName)throw new Error("Please enter the school name.");
+  if(!address)throw new Error("Please enter the school address.");
+  if($("fee").value===""||!Number.isFinite(fee)||fee<0)throw new Error("Please enter a valid admission fee.");
+  if(!wa||!wa.startsWith("91")||wa.length!==12)throw new Error("Please enter a valid 10-digit Indian mobile number. The +91 country code will be added automatically.");
+  const [logo,qr,esign]=await Promise.all([
+   uploadIfSelected("schoolLogo","school-logo",currentSettings.school_logo_path),
+   uploadIfSelected("paymentQr","payment-qr",currentSettings.payment_qr_path),
+   uploadIfSelected("esign","principal-esign",currentSettings.principal_esign_path)
+  ]);
+  const payload={
+   school_id:schoolId,
+   school_name:schoolName,
+   admission_fee:fee,
+   fee_title:$("feeTitle").value.trim()||"Admission Fee",
+   upi_id:$("upiId").value.trim()||null,
+   upi_name:$("upiName").value.trim()||null,
+   payment_qr_path:qr,
+   principal_whatsapp:wa,
+   school_address:address,
+   school_logo_path:logo,
+   principal_esign_path:esign,
+   updated_at:new Date().toISOString()
+  };
+  const {data,error}=await db.from("school_admission_settings").upsert(payload,{onConflict:"school_id"}).select().single();
+  if(error)throw error;
+  currentSettings=data;
+  $("schoolTag").textContent=schoolName;
+  await Promise.all([
+   previewExisting(data.school_logo_path,"logoPreview"),
+   previewExisting(data.payment_qr_path,"qrPreview"),
+   previewExisting(data.principal_esign_path,"esignPreview")
+  ]);
+  message("School settings saved successfully.","ok");
+ }catch(e){message("Save error: "+(e.message||e),"error");}
+ finally{btn.disabled=false;btn.textContent="Save School Settings";}
+}
+init();
+</script>
+</body>
+</html>
